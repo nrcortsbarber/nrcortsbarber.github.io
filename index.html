@@ -18,21 +18,27 @@
     --blue:#0757ff; --cyan:#3db9ff; --red:#f11f4b; --magenta:#ff3355;
     --grad:linear-gradient(92deg,#0757ff 0%,#1593ff 38%,#c9184a 78%,#f11f4b 100%);
     --r:18px;
-    --nav-h:68px;
+    --nav-h:76px;
+    /* altura real da barra inferior fixa + respiro, para nada ficar atrás dela */
+    --nav-clear:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 44px);
     --shadow:0 18px 44px rgba(0,0,0,.34);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-bottom:250px}
+  html{scroll-behavior:smooth;scroll-padding-bottom:calc(var(--nav-h) + 90px)}
   body{
     margin:0;background:var(--bg);color:var(--txt);
     font-family:"Archivo",system-ui,-apple-system,sans-serif;
     -webkit-font-smoothing:antialiased;
-    padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);
+    padding-bottom:var(--nav-clear);
   }
+  main{padding-bottom:34px}
+  /* qualquer botão/link rolado para a tela para acima da barra inferior */
+  a,button,input,select{scroll-margin-bottom:calc(var(--nav-h) + 70px)}
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-  section{scroll-margin-top:18px}
+  section{scroll-margin-top:18px;scroll-margin-bottom:calc(var(--nav-h) + 70px);padding-bottom:14px}
+  footer{scroll-margin-bottom:calc(var(--nav-h) + 70px)}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   h2.sec{
     font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:.02em;
@@ -65,7 +71,7 @@
     font-size:13.5px;font-weight:700;color:#fff;
   }
   .ig-btn svg{width:18px;height:18px;color:var(--magenta)}
-  .hero-in{position:relative;z-index:2;padding-top:76px;padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 26px)}
+  .hero-in{position:relative;z-index:2;padding-top:76px;padding-bottom:calc(var(--nav-clear) + 22px)}
   .status{
     display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
     background:rgba(0,0,0,.66);border:1px solid var(--line2);backdrop-filter:blur(8px);
@@ -398,7 +404,9 @@
   .bk-confirm[disabled]{opacity:.62;cursor:wait}
   .bk-confirm{width:100%;min-height:60px;font-size:16.5px;border:none;cursor:pointer;font-family:inherit}
   .bk-pay-note{text-align:center;color:var(--dim);font-size:13px;margin:12px 0 0;line-height:1.5}
-  .bk-nav{display:flex;gap:10px;margin-top:20px}
+  .bk-nav{display:flex;gap:10px;margin-top:20px;scroll-margin-bottom:calc(var(--nav-h) + 70px)}
+  .bk-card{margin-bottom:10px}
+  .hero-ctas,.loc .ctas{scroll-margin-bottom:calc(var(--nav-h) + 70px)}
   .bk-nav[hidden]{display:none}
   .bk-nav button{
     min-height:52px;border-radius:14px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;padding:0 22px;
@@ -612,6 +620,18 @@
   .appt-item .what{display:block;color:var(--mut);font-size:13.5px;font-weight:600;line-height:1.5;margin-top:3px}
   .appt-item .when{display:block;font-size:14px;font-weight:800;line-height:1.45;margin-top:5px;color:var(--cyan)}
   .appt-item .acts{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
+  .appt-item .acts.confirming{flex-wrap:wrap;align-items:stretch}
+  .appt-confirm-q{
+    display:block;font-size:14px;font-weight:800;line-height:1.35;color:#ffd7df;
+    background:rgba(241,31,75,.13);border:1px solid rgba(241,31,75,.48);
+    border-radius:12px;padding:10px 12px;
+  }
+  .pn-keep{
+    flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:12px;cursor:pointer;font-family:inherit;
+    background:var(--bg2);border:1px solid var(--line2);color:var(--txt);
+    font-size:13.5px;font-weight:800;
+  }
+  .pn-remove:disabled,.pn-keep:disabled{opacity:.55;cursor:wait}
   .manual-title{margin:22px 0 6px;font-size:16.5px;font-weight:800}
   @media(max-width:560px){
     .panel-wrap{padding-top:22px}
@@ -622,6 +642,7 @@
     .appt-item{flex-direction:column}
     .appt-item .acts{flex-direction:row;width:100%}
     .appt-item .acts>*{flex:1}
+    .appt-item .acts.confirming .appt-confirm-q{flex:1 1 100%}
   }
 
   /* ---------- BOTTOM NAV ---------- */
@@ -640,14 +661,19 @@
   }
   .bottom-nav a svg{width:21px;height:21px}
   .bottom-nav a.active{color:var(--cyan)}
+  .bottom-nav a.active svg{filter:drop-shadow(0 0 7px rgba(61,185,255,.75))}
   .bottom-nav a.book-main{
     background:var(--grad);color:#fff;
     font-size:13.5px;font-weight:800;min-height:56px;border-radius:17px;
     box-shadow:0 10px 26px rgba(7,87,255,.34);
   }
+  .bottom-nav a.book-main.active{
+    color:#fff;filter:brightness(1.14);
+    box-shadow:inset 0 0 0 2.5px #fff,0 10px 26px rgba(241,31,75,.42);
+  }
   .bottom-nav a.book-main svg{width:22px;height:22px}
   @media (max-width:560px){
-    .hero-in{padding-top:62px;padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 24px)}
+    .hero-in{padding-top:62px;padding-bottom:calc(var(--nav-clear) + 20px)}
     .hero-bg{left:0;right:0;top:-64px;bottom:auto;width:100%;height:calc(60% + 64px);object-position:50% 0;
       -webkit-mask-image:linear-gradient(180deg,#000 76%,transparent 100%);mask-image:linear-gradient(180deg,#000 76%,transparent 100%)}
     .logo{width:min(36vw,150px);margin:10px 0 0}
@@ -1278,7 +1304,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.8L20 19M8.6 16.2L20 5"/></svg>
     Serviços
   </a>
-  <a class="book-main" href="#agendar">
+  <a class="book-main" href="#agendar" data-nav="agendar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
     Agendar
   </a>
@@ -1410,20 +1436,50 @@
     });
   });
 
-  /* Menu inferior: seção ativa */
+  /* Menu inferior: destaque acompanha a seção atual da página */
   var navLinks={};
   document.querySelectorAll(".bottom-nav a[data-nav]").forEach(function(a){ navLinks[a.getAttribute("data-nav")]=a; });
-  var watched=["inicio","servicos","local"].map(function(id){return document.getElementById(id);}).filter(Boolean);
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){
-          Object.keys(navLinks).forEach(function(k){ navLinks[k].classList.toggle("active", k===en.target.id); });
-        }
-      });
-    },{rootMargin:"-35% 0px -55% 0px"});
-    watched.forEach(function(s){ io.observe(s); });
+  /* ordem real na página; combos/sobre/avaliações contam como Serviços */
+  var navSections=[
+    ["inicio","inicio"],["agendar","agendar"],["combos","servicos"],
+    ["servicos","servicos"],["sobre","servicos"],["avaliacoes","servicos"],["local","local"]
+  ].map(function(pair){
+    return {el:document.getElementById(pair[0]), key:pair[1]};
+  }).filter(function(s){ return !!s.el; });
+  var currentNavKey="";
+  function setActiveNav(key){
+    if(!navLinks[key] || key===currentNavKey) return;
+    currentNavKey=key;
+    Object.keys(navLinks).forEach(function(k){
+      var on=k===key;
+      navLinks[k].classList.toggle("active", on);
+      if(on) navLinks[k].setAttribute("aria-current","true");
+      else navLinks[k].removeAttribute("aria-current");
+    });
   }
+  function updateActiveNav(){
+    if(document.documentElement.classList.contains("panel-mode")) return;
+    var probe=window.innerHeight*0.42, key="inicio";
+    navSections.forEach(function(s){
+      if(s.el.getBoundingClientRect().top<=probe) key=s.key;
+    });
+    /* fim da página: o Local é a última seção */
+    var doc=document.documentElement;
+    if(window.innerHeight+window.scrollY>=doc.scrollHeight-4) key="local";
+    setActiveNav(key);
+  }
+  var navTicking=false;
+  function queueActiveNav(){
+    if(navTicking) return;
+    navTicking=true;
+    window.requestAnimationFrame(function(){ navTicking=false; updateActiveNav(); });
+  }
+  window.addEventListener("scroll", queueActiveNav, {passive:true});
+  window.addEventListener("resize", queueActiveNav);
+  Object.keys(navLinks).forEach(function(k){
+    navLinks[k].addEventListener("click", function(){ setActiveNav(k); });
+  });
+  updateActiveNav();
 })();
 </script>
 <script>
@@ -2599,15 +2655,59 @@
     showLoginView("");
     window.scrollTo(0, 0);
   });
-  $("pn-appt-list").addEventListener("click", function(ev){
-    var btn = ev.target.closest ? ev.target.closest("[data-remove-appt]") : null;
-    if(!btn || btn.disabled) return;
-    var id = btn.getAttribute("data-remove-appt");
+  /* Cancelar pede confirmação em dois toques, para não apagar sem querer. */
+  function askCancelAppointment(id){
+    renderAppointments(); /* fecha qualquer outra confirmação aberta */
+    var target = null;
+    document.querySelectorAll("[data-remove-appt]").forEach(function(b){
+      if(b.getAttribute("data-remove-appt") === String(id)) target = b;
+    });
+    if(!target) return;
     var found = null;
     appointments.forEach(function(a){ if(String(a.id) === String(id)) found = a; });
-    if(!found) return;
+    var acts = target.parentNode;
+    acts.classList.add("confirming");
+    acts.innerHTML = "";
+    var q = document.createElement("span");
+    q.className = "appt-confirm-q";
+    q.textContent = "Cancelar mesmo" + (found && found.client ? " o agendamento de " + found.client : "") + "?";
+    var yes = document.createElement("button");
+    yes.type = "button"; yes.className = "pn-remove"; yes.textContent = "Sim, cancelar";
+    yes.setAttribute("data-confirm-cancel", id);
+    yes.setAttribute("aria-label", "Sim, cancelar este agendamento");
+    var no = document.createElement("button");
+    no.type = "button"; no.className = "pn-keep"; no.textContent = "Não";
+    no.setAttribute("data-keep-appt", id);
+    no.setAttribute("aria-label", "Não cancelar, manter o agendamento");
+    acts.appendChild(q); acts.appendChild(yes); acts.appendChild(no);
+    no.focus(); /* foco no "Não": um toque/Enter acidental não cancela */
+  }
+  $("pn-appt-list").addEventListener("click", function(ev){
+    if(!ev.target.closest) return;
+    var keepBtn = ev.target.closest("[data-keep-appt]");
+    if(keepBtn){
+      var keepId = keepBtn.getAttribute("data-keep-appt");
+      renderAppointments();
+      document.querySelectorAll("[data-remove-appt]").forEach(function(b){
+        if(b.getAttribute("data-remove-appt") === String(keepId)) b.focus();
+      });
+      return;
+    }
+    var askBtn = ev.target.closest("[data-remove-appt]");
+    if(askBtn && !askBtn.disabled){
+      askCancelAppointment(askBtn.getAttribute("data-remove-appt"));
+      return;
+    }
+    var btn = ev.target.closest("[data-confirm-cancel]");
+    if(!btn || btn.disabled) return;
+    var id = btn.getAttribute("data-confirm-cancel");
+    var found = null;
+    appointments.forEach(function(a){ if(String(a.id) === String(id)) found = a; });
+    if(!found){ renderAppointments(); return; }
     btn.disabled = true;
     btn.textContent = "Cancelando...";
+    var keep = btn.parentNode ? btn.parentNode.querySelector("[data-keep-appt]") : null;
+    if(keep) keep.disabled = true;
     apptMsg("Salvando...", true);
     sbFetch("/rest/v1/agendamentos?id=eq." + encodeURIComponent(id), {
       method: "PATCH", auth: true,
@@ -2623,8 +2723,7 @@
         (dt ? " (" + fmtDateLong(dt) + ", " + fmtClock(found.time) + ")" : "") +
         ". Salvo para todos ✓ O horário voltou a ficar livre.", true);
     }).catch(function(err){
-      btn.disabled = false;
-      btn.textContent = "Cancelar";
+      renderAppointments();
       apptMsg("Não consegui cancelar agora (" +
         (err && err.message ? err.message : "sem conexão") + "). Tente de novo.", false);
     });
