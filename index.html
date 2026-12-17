@@ -279,19 +279,59 @@
   .bk-opt[aria-pressed="true"]{border-color:transparent;background:linear-gradient(var(--card2),var(--card2)) padding-box,var(--grad) border-box}
   .bk-opt[aria-pressed="true"] .check{background:var(--grad);border-color:transparent}
   .bk-opt[aria-pressed="true"] .check::after{content:"✓"}
-  .bk-days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  @media(min-width:720px){.bk-days{grid-template-columns:repeat(7,1fr)}}
-  .bk-day{
-    border:1.5px solid var(--line2);background:var(--bg2);border-radius:15px;color:var(--txt);
-    font:inherit;cursor:pointer;padding:11px 4px 10px;text-align:center;min-height:76px;
+  .bk-cal{
+    max-width:620px;margin:0 auto;background:var(--bg2);border:1px solid var(--line2);
+    border-radius:20px;padding:16px 14px 14px;
   }
-  .bk-day .wd{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-  .bk-day .dm{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:23px;line-height:1.15;margin:2px 0}
-  .bk-day .mo{display:block;font-size:11.5px;font-weight:700;color:var(--dim)}
-  .bk-day[aria-pressed="true"]{border-color:transparent;background:var(--grad);color:#fff}
-  .bk-day[aria-pressed="true"] .wd,.bk-day[aria-pressed="true"] .mo{color:#fff}
-  .bk-day:disabled{opacity:.38;cursor:not-allowed}
-  .bk-day .closed-lbl{display:block;font-size:10.5px;font-weight:800;color:var(--red);margin-top:2px}
+  .bk-cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .bk-cal-head h4{
+    margin:0;flex:1;text-align:center;font-family:"Playfair Display",Georgia,serif;
+    font-weight:700;font-size:clamp(21px,5vw,27px);line-height:1.15;letter-spacing:.01em;
+  }
+  .bk-cal-nav{
+    flex:0 0 auto;width:50px;height:50px;border-radius:50%;cursor:pointer;
+    border:1.5px solid var(--line);background:var(--card);color:#fff;
+    font:inherit;font-size:27px;font-weight:800;line-height:1;display:grid;place-items:center;
+  }
+  .bk-cal-nav:active{transform:scale(.96)}
+  .bk-cal-nav:disabled{opacity:.3;cursor:not-allowed}
+  .bk-cal-wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:7px}
+  .bk-cal-wd span{
+    text-align:center;font-size:11px;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--mut);padding:2px 0;
+  }
+  .bk-cal-wd span:first-child,.bk-cal-wd span:nth-child(2){color:#ff8fab}
+  .bk-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .bk-cal-blank{min-height:56px}
+  .bk-cal-day{
+    border:1.5px solid var(--line2);background:var(--card);border-radius:13px;color:var(--txt);
+    font:inherit;cursor:pointer;padding:7px 1px 6px;text-align:center;min-height:56px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  }
+  .bk-cal-day .dm{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:19px;line-height:1.1}
+  .bk-cal-day .lbl{font-size:8px;font-weight:800;letter-spacing:0;text-transform:uppercase;line-height:1.15;white-space:nowrap}
+  .bk-cal-day .lbl.closed-lbl{color:#ff5c85}
+  .bk-cal-day .lbl.today-lbl{color:var(--cyan)}
+  .bk-cal-day.today{border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+  .bk-cal-day[aria-pressed="true"]{border-color:transparent;background:var(--grad);color:#fff}
+  .bk-cal-day[aria-pressed="true"] .lbl{color:#fff}
+  .bk-cal-day:disabled{opacity:.42;cursor:not-allowed}
+  .bk-cal-day.past{opacity:.22}
+  .bk-cal-day.past .dm{text-decoration:line-through}
+  .bk-cal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;flex-wrap:wrap}
+  .bk-cal-note{margin:0;color:var(--dim);font-size:12.5px;font-weight:600;line-height:1.45;flex:1;min-width:180px}
+  .bk-cal-today{
+    min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;font-family:inherit;
+    background:var(--card);border:1.5px solid var(--line);color:#fff;font-size:13.5px;font-weight:800;
+  }
+  .bk-cal-today[hidden]{display:none}
+  @media(min-width:720px){
+    .bk-cal{padding:20px 20px 16px}
+    .bk-cal-day{min-height:64px}
+    .bk-cal-blank{min-height:64px}
+    .bk-cal-day .dm{font-size:22px}
+    .bk-cal-day .lbl{font-size:9.5px;letter-spacing:.04em}
+  }
   .bk-times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   @media(min-width:720px){.bk-times{grid-template-columns:repeat(6,1fr)}}
   .bk-time{
@@ -456,6 +496,9 @@
     font-size:13.5px;font-weight:800;
   }
   .pn-empty{color:var(--dim);font-size:13.5px;line-height:1.55;margin:0}
+  .pn-group-btns{display:grid;gap:9px;margin:0 0 12px}
+  .pn-group-btns:empty{display:none}
+  .pn-group-btns .pn-secondary{margin-top:0;border-color:rgba(255,30,77,.55);color:#ff8fab;line-height:1.35;padding:10px 14px}
   .pn-close-msg{display:none;color:#3ddc74;font-size:14px;font-weight:800;line-height:1.5;margin:14px 0 0}
   .pn-close-msg.show{display:block}
   @media(max-width:420px){
@@ -743,8 +786,22 @@
 
       <div class="bk-panel" data-panel="3" hidden>
         <h3>Escolha o dia</h3>
-        <p class="hint">Atendemos de terça a sábado. Domingo, segunda e dias marcados como fechados não aceitam agendamento.</p>
-        <div class="bk-days" id="bk-days"></div>
+        <p class="hint">Atendemos de terça a sábado. Use as setas para ver os próximos meses e escolha o dia que quiser — dá para agendar com até 6 meses de antecedência. Domingo, segunda e dias marcados como fechados não aceitam agendamento.</p>
+        <div class="bk-cal">
+          <div class="bk-cal-head">
+            <button type="button" class="bk-cal-nav" id="bk-cal-prev" aria-label="Mês anterior">‹</button>
+            <h4 id="bk-cal-title" aria-live="polite"></h4>
+            <button type="button" class="bk-cal-nav" id="bk-cal-next" aria-label="Próximo mês">›</button>
+          </div>
+          <div class="bk-cal-wd" aria-hidden="true">
+            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+          </div>
+          <div class="bk-cal-grid" id="bk-days"></div>
+          <div class="bk-cal-foot">
+            <p class="bk-cal-note">Dias marcados como <b>Fechado</b> ou <b>Não abre</b> não aceitam agendamento.</p>
+            <button type="button" class="bk-cal-today" id="bk-cal-today" hidden>Voltar para hoje</button>
+          </div>
+        </div>
       </div>
 
       <div class="bk-panel" data-panel="4" hidden>
@@ -1106,17 +1163,22 @@
 
         <hr class="pn-divider" />
 
+        <p class="pn-status">Fechar dia(s) futuro(s) — feriado, férias ou viagem. Para <b>um dia só</b>, deixe as duas datas iguais. Para <b>vários dias</b>, escolha o período: domingo e segunda (fechamento normal) são pulados automaticamente.</p>
         <div class="pn-date-grid">
           <div class="pn-field">
-            <label for="pn-close-date">Fechar outro dia</label>
+            <label for="pn-close-date">Do dia</label>
             <input id="pn-close-date" type="date" />
           </div>
           <div class="pn-field">
-            <label for="pn-close-reason">Motivo / recado (opcional)</label>
-            <input id="pn-close-reason" type="text" maxlength="80" placeholder="Ex.: feriado, viagem…" autocomplete="off" />
+            <label for="pn-close-date-end">Até o dia</label>
+            <input id="pn-close-date-end" type="date" />
           </div>
         </div>
-        <button type="button" class="pn-secondary" id="pn-add-closed" style="margin-top:0">Fechar este dia</button>
+        <div class="pn-field">
+          <label for="pn-close-reason">Motivo / recado (opcional)</label>
+          <input id="pn-close-reason" type="text" maxlength="80" placeholder="Ex.: feriado, férias, viagem…" autocomplete="off" />
+        </div>
+        <button type="button" class="pn-secondary" id="pn-add-closed" style="margin-top:0">Fechar dia(s) selecionado(s)</button>
 
         <p class="pn-closed-title">Dias fechados manualmente</p>
         <ul class="pn-closed-list" id="pn-closed-list"></ul>
@@ -1126,10 +1188,16 @@
 
       <div class="pn-sec" aria-labelledby="pn-block-t">
         <h4 id="pn-block-t">Bloquear horários</h4>
-        <p class="pn-status">Bloqueie uma faixa do dia — por exemplo, <b>15h às 17h</b> por já estar agendado, compromisso ou almoço. No agendamento, esses horários aparecem como <b>ocupados</b> e o cliente não consegue escolher.</p>
-        <div class="pn-field">
-          <label for="pn-block-date">Data do bloqueio</label>
-          <input id="pn-block-date" type="date" />
+        <p class="pn-status">Bloqueie uma faixa do dia — por exemplo, <b>15h às 17h</b> por já estar agendado, compromisso ou almoço. Para <b>um dia só</b>, deixe as duas datas iguais. Para <b>vários dias</b>, escolha o período e a mesma faixa vale para todos (domingo e segunda são pulados). No agendamento, esses horários aparecem como <b>ocupados</b> e o cliente não consegue escolher.</p>
+        <div class="pn-date-grid">
+          <div class="pn-field">
+            <label for="pn-block-date">Do dia</label>
+            <input id="pn-block-date" type="date" />
+          </div>
+          <div class="pn-field">
+            <label for="pn-block-date-end">Até o dia</label>
+            <input id="pn-block-date-end" type="date" />
+          </div>
         </div>
         <div class="pn-time-grid">
           <div class="pn-field">
@@ -1145,9 +1213,10 @@
           <label for="pn-block-reason">Motivo (opcional)</label>
           <input id="pn-block-reason" type="text" maxlength="60" placeholder="Ex.: já agendado, compromisso, almoço…" autocomplete="off" />
         </div>
-        <button type="button" class="pn-toggle" id="pn-add-block">Bloquear este horário</button>
+        <button type="button" class="pn-toggle" id="pn-add-block">Bloquear horário(s)</button>
 
         <p class="pn-closed-title">Horários bloqueados</p>
+        <div class="pn-group-btns" id="pn-block-groups"></div>
         <ul class="pn-closed-list" id="pn-block-list"></ul>
         <p class="pn-empty" id="pn-block-empty">Nenhum horário bloqueado. Todos os horários de funcionamento estão livres para agendar.</p>
         <p class="pn-close-msg" id="pn-block-msg" role="status"></p>
@@ -1445,7 +1514,8 @@
             blocks.push({
               id: String(b.id || (b.date + "-" + b.start + "-" + b.end)),
               date: b.date, start: Number(b.start), end: Number(b.end),
-              reason: b.reason ? String(b.reason).trim().slice(0,60) : ""
+              reason: b.reason ? String(b.reason).trim().slice(0,60) : "",
+              group: b.group ? String(b.group).slice(0,60) : ""
             });
           }
         });
@@ -1664,7 +1734,8 @@
         out.push({
           id: String(b.id || (b.date + "-" + start + "-" + end)),
           date: b.date, start: start, end: end,
-          reason: b.reason ? String(b.reason).trim().slice(0,60) : ""
+          reason: b.reason ? String(b.reason).trim().slice(0,60) : "",
+          group: b.group ? String(b.group).slice(0,60) : ""
         });
       }
     });
@@ -1984,38 +2055,103 @@
   });
 
   /* ---------- passo 3: dia ---------- */
+  /* ---------- calendário mensal (até 6 meses de antecedência) ---------- */
+  var MAX_BOOKING_MONTHS = 6;
+  var calView = null; /* {y, m} do mês exibido */
+  function monthIdx(y, m){ return y * 12 + (m - 1); }
+  function idxToMonth(idx){ return {y: Math.floor(idx / 12), m: idx % 12 + 1}; }
+  function maxBookingDate(t){
+    var idx = monthIdx(t.y, t.m) + MAX_BOOKING_MONTHS;
+    var ym = idxToMonth(idx);
+    var lastDay = new Date(Date.UTC(ym.y, ym.m, 0)).getUTCDate();
+    return addDays({y: ym.y, m: ym.m, d: Math.min(t.d, lastDay)}, 0);
+  }
   function renderDays(){
-    var box = $("bk-days"); box.innerHTML = "";
+    var box = $("bk-days"); if(!box) return;
+    box.innerHTML = "";
     var t = todaySP();
-    for(var i=0;i<14;i++){
-      var dt = addDays(t, i);
+    var todayKey = dateKey(addDays(t, 0));
+    var maxKey = dateKey(maxBookingDate(t));
+    var curIdx = monthIdx(t.y, t.m);
+    if(!calView){
+      calView = state.date ? {y: state.date.y, m: state.date.m} : {y: t.y, m: t.m};
+    }
+    var viewIdx = monthIdx(calView.y, calView.m);
+    if(viewIdx < curIdx){ viewIdx = curIdx; calView = idxToMonth(viewIdx); }
+    if(viewIdx > curIdx + MAX_BOOKING_MONTHS){
+      viewIdx = curIdx + MAX_BOOKING_MONTHS; calView = idxToMonth(viewIdx);
+    }
+    $("bk-cal-title").textContent = capFirst(MONTHS[calView.m - 1]) + " de " + calView.y;
+    $("bk-cal-prev").disabled = viewIdx <= curIdx;
+    $("bk-cal-next").disabled = viewIdx >= curIdx + MAX_BOOKING_MONTHS;
+    $("bk-cal-today").hidden = viewIdx === curIdx;
+
+    var first = addDays({y: calView.y, m: calView.m, d: 1}, 0);
+    var daysInMonth = new Date(Date.UTC(calView.y, calView.m, 0)).getUTCDate();
+    for(var bIdx = 0; bIdx < first.wd; bIdx++){
+      var blank = document.createElement("span");
+      blank.className = "bk-cal-blank"; blank.setAttribute("aria-hidden", "true");
+      box.appendChild(blank);
+    }
+    for(var d = 1; d <= daysInMonth; d++){
+      var dt = addDays(first, d - 1);
+      var key = dateKey(dt);
+      var isToday = key === todayKey;
+      var past = key < todayKey;
+      var beyond = key > maxKey;
       var manual = isManuallyClosed(dt);
-      var closed = manual || !(HOURS[dt.wd] && HOURS[dt.wd].length);
-      var manualReason = manual && closures[dateKey(dt)].reason ? closures[dateKey(dt)].reason : "";
-      var noSlots = !closed && state.service && slotsFor(dt).length===0;
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "bk-day";
-      b.setAttribute("aria-pressed", sameDay(state.date, dt) ? "true" : "false");
-      b.setAttribute("aria-label", fmtDateLong(dt) + (manual ? " — não vamos abrir" + (manualReason ? ": " + manualReason : "") : closed ? " — fechado" : noSlots ? " — sem horários" : ""));
-      b.innerHTML = '<span class="wd"></span><span class="dm"></span><span class="mo"></span>' +
-        (manual ? '<span class="closed-lbl">Não abre</span>' : closed ? '<span class="closed-lbl">Fechado</span>' : noSlots ? '<span class="closed-lbl">Lotado</span>' : '');
-      b.querySelector(".wd").textContent = i===0 ? "Hoje" : WD_SHORT[dt.wd];
-      b.querySelector(".dm").textContent = dt.d;
-      b.querySelector(".mo").textContent = MONTHS_SHORT[dt.m-1];
-      if(closed || noSlots){ b.disabled = true; }
+      var closedNormal = !(HOURS[dt.wd] && HOURS[dt.wd].length);
+      var manualReason = manual && closures[key].reason ? closures[key].reason : "";
+      var noSlots = !past && !beyond && !manual && !closedNormal &&
+                    state.service && slotsFor(dt).length === 0;
+      var disabled = past || beyond || manual || closedNormal || noSlots;
+      var lbl = "", lblClass = "lbl";
+      if(manual){ lbl = "Não abre"; lblClass += " closed-lbl"; }
+      else if(closedNormal){ lbl = "Fechado"; lblClass += " closed-lbl"; }
+      else if(noSlots){ lbl = "Lotado"; lblClass += " closed-lbl"; }
+      else if(isToday){ lbl = "Hoje"; lblClass += " today-lbl"; }
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bk-cal-day" + (isToday ? " today" : "") + (past ? " past" : "");
+      btn.setAttribute("aria-pressed", sameDay(state.date, dt) ? "true" : "false");
+      btn.setAttribute("aria-label", fmtDateLong(dt) +
+        (isToday ? " (hoje)" : "") +
+        (past ? " — dia já passou" :
+         beyond ? " — fora do prazo de agendamento (até 6 meses de antecedência)" :
+         manual ? " — não vamos abrir" + (manualReason ? ": " + manualReason : "") :
+         closedNormal ? " — fechado" :
+         noSlots ? " — sem horários livres" : " — tocar para escolher"));
+      btn.innerHTML = '<span class="dm"></span>' +
+        (lbl ? '<span class="' + lblClass + '"></span>' : '');
+      btn.querySelector(".dm").textContent = dt.d;
+      if(lbl) btn.querySelector(".lbl").textContent = lbl;
+      if(disabled){ btn.disabled = true; }
       else{
         (function(day){
-          b.addEventListener("click", function(){
+          btn.addEventListener("click", function(){
             if(!sameDay(state.date, day)){ state.date = day; state.time = null; }
             renderDays(); updateSummary(); showStep(4);
           });
         })(dt);
       }
-      box.appendChild(b);
+      box.appendChild(btn);
     }
   }
-
-  /* ---------- passo 4: horário ---------- */
+  $("bk-cal-prev").addEventListener("click", function(){
+    if(!calView) return;
+    calView = idxToMonth(monthIdx(calView.y, calView.m) - 1);
+    renderDays();
+  });
+  $("bk-cal-next").addEventListener("click", function(){
+    if(!calView) return;
+    calView = idxToMonth(monthIdx(calView.y, calView.m) + 1);
+    renderDays();
+  });
+  $("bk-cal-today").addEventListener("click", function(){
+    var t = todaySP();
+    calView = {y: t.y, m: t.m};
+    renderDays();
+  });
   function renderTimes(){
     var box = $("bk-times"); box.innerHTML = "";
     var hint = $("bk-time-hint"), empty = $("bk-time-empty");
@@ -2236,7 +2372,7 @@
     if(dateInput){
       var t = todaySP();
       dateInput.min = dateKey(addDays(t, 0));
-      dateInput.max = dateKey(addDays(t, 90));
+      dateInput.max = dateKey(addDays(t, 183));
       if(!dateInput.value) dateInput.value = dateKey(addDays(t, 0));
     }
     var timeSel = $("pn-manual-time");
@@ -2432,6 +2568,35 @@
   });
 
   /* ---------- painel: funcionamento ---------- */
+  var MAX_RANGE_DAYS = 60;
+  /* Lista de dias de startKey até endKey (inclusive), ou null se inválido. */
+  function rangeDays(startKey, endKey){
+    var s = keyToDate(startKey), e = keyToDate(endKey);
+    if(!s || !e) return null;
+    var diff = Math.round((Date.UTC(e.y, e.m-1, e.d) - Date.UTC(s.y, s.m-1, s.d)) / 86400000);
+    if(diff < 0 || diff + 1 > MAX_RANGE_DAYS) return null;
+    var out = [];
+    for(var i = 0; i <= diff; i++) out.push(addDays(s, i));
+    return out;
+  }
+  function rangeError(startKey, endKey){
+    var s = keyToDate(startKey), e = keyToDate(endKey);
+    if(!s || !e) return "missing";
+    var diff = Math.round((Date.UTC(e.y, e.m-1, e.d) - Date.UTC(s.y, s.m-1, s.d)) / 86400000);
+    if(diff < 0) return "order";
+    if(diff + 1 > MAX_RANGE_DAYS) return "long";
+    return "";
+  }
+  function isNormallyClosed(dt){ return !(HOURS[dt.wd] && HOURS[dt.wd].length); }
+  /* Ao mudar "Do dia", "Até o dia" acompanha se estiver vazio ou antes. */
+  function syncRangeEnd(startId, endId){
+    var s = $(startId), e = $(endId);
+    if(!s || !e) return;
+    if(s.value){
+      e.min = s.value;
+      if(!e.value || e.value < s.value) e.value = s.value;
+    }
+  }
   function closeMsg(text, ok){
     var m = $("pn-close-msg");
     m.textContent = text;
@@ -2465,7 +2630,11 @@
 
     var dateInput = $("pn-close-date");
     dateInput.min = dateKey(addDays(t, 1));
-    dateInput.max = dateKey(addDays(t, 90));
+    dateInput.max = dateKey(addDays(t, 183));
+    if(!dateInput.value) dateInput.value = dateKey(addDays(t, 1));
+    var dateEndInput = $("pn-close-date-end");
+    dateEndInput.max = dateKey(addDays(t, 183));
+    syncRangeEnd("pn-close-date", "pn-close-date-end");
 
     var list = $("pn-closed-list"); list.innerHTML = "";
     var keys = Object.keys(closures).sort();
@@ -2483,9 +2652,9 @@
         grow.appendChild(r);
       }
       var rm = document.createElement("button");
-      rm.type = "button"; rm.className = "pn-remove"; rm.textContent = "Remover";
+      rm.type = "button"; rm.className = "pn-remove"; rm.textContent = "Reabrir";
       rm.setAttribute("data-remove-closed", key);
-      rm.setAttribute("aria-label", "Remover fechamento de " + fmtDateLong(dt));
+      rm.setAttribute("aria-label", "Reabrir " + fmtDateLong(dt));
       li.appendChild(grow); li.appendChild(rm);
       list.appendChild(li);
     });
@@ -2527,33 +2696,63 @@
     closeMsg("Recado de hoje salvo. Salvando online...", true);
     saveOnline(function(ok, texto){ closeMsg(ok ? "Recado de hoje salvo online para todos ✓" : texto, ok); });
   });
+  $("pn-close-date").addEventListener("change", function(){ syncRangeEnd("pn-close-date", "pn-close-date-end"); });
   $("pn-add-closed").addEventListener("click", function(){
-    var key = $("pn-close-date").value;
-    var dt = key ? keyToDate(key) : null;
-    if(!dt){
-      closeMsg("Escolha a data do dia que não vai abrir.", false);
-      $("pn-close-date").focus();
+    var startKey = $("pn-close-date").value;
+    var endKey = $("pn-close-date-end").value || startKey;
+    var err = rangeError(startKey, endKey);
+    if(err === "missing"){
+      closeMsg("Escolha as datas: “Do dia” e “Até o dia”. Para um dia só, deixe as duas iguais.", false);
+      $(startKey ? "pn-close-date-end" : "pn-close-date").focus();
+      return;
+    }
+    if(err === "order"){
+      closeMsg("A data final (“Até o dia”) precisa ser igual ou depois da inicial (“Do dia”). Confira as datas.", false);
+      $("pn-close-date-end").focus();
+      return;
+    }
+    if(err === "long"){
+      closeMsg("Período muito longo: feche no máximo " + MAX_RANGE_DAYS + " dias de uma vez. Divida em dois períodos se precisar de mais.", false);
+      $("pn-close-date-end").focus();
       return;
     }
     var todayKey = dateKey(addDays(todaySP(), 0));
-    if(key <= todayKey){
-      closeMsg("Para hoje, use o botão “Hoje não vamos abrir”. Aqui escolha um dia futuro.", false);
+    if(startKey <= todayKey){
+      closeMsg("Para hoje, use o botão “Hoje não vamos abrir”. Aqui escolha um período que comece amanhã ou depois.", false);
+      $("pn-close-date").focus();
       return;
     }
-    if(closures[key]){
-      closeMsg(capFirst(fmtDateLong(dt)) + " já está marcado como fechado.", false);
+    var days = rangeDays(startKey, endKey);
+    var reason = $("pn-close-reason").value.trim().slice(0,80);
+    var added = [], skippedNormal = 0, skippedAlready = 0;
+    days.forEach(function(dt){
+      var key = dateKey(dt);
+      if(isNormallyClosed(dt)){ skippedNormal++; return; }
+      if(closures[key]){ skippedAlready++; return; }
+      closures[key] = {reason: reason};
+      added.push(dt);
+    });
+    if(!added.length){
+      closeMsg(days.length === 1 && skippedNormal
+        ? capFirst(fmtDateLong(days[0])) + " já é dia de fechamento normal (domingo e segunda), não precisa fechar."
+        : days.length === 1
+          ? capFirst(fmtDateLong(days[0])) + " já está marcado como fechado."
+          : "Nenhum dia novo para fechar nesse período: os dias já estão fechados ou são domingo/segunda (fechamento normal).", false);
       return;
     }
-    if(!(HOURS[dt.wd] && HOURS[dt.wd].length)){
-      closeMsg(capFirst(fmtDateLong(dt)) + " já é dia de fechamento normal (domingo e segunda).", false);
-      return;
-    }
-    closures[key] = {reason: $("pn-close-reason").value.trim().slice(0,80)};
-    $("pn-close-date").value = "";
     $("pn-close-reason").value = "";
     refreshAfterClosureChange();
-    closeMsg(capFirst(fmtDateLong(dt)) + " marcado como fechado. Esse dia não aceita agendamento. Salvando online...", true);
-    saveOnline(function(ok, texto){ closeMsg(ok ? capFirst(fmtDateLong(dt)) + " marcado como fechado e salvo online para todos ✓" : texto, ok); });
+    var periodo = added.length === 1
+      ? capFirst(fmtDateLong(added[0])) + " marcado como fechado"
+      : added.length + " dias marcados como fechados, de " + fmtDateLong(added[0]) +
+        " até " + fmtDateLong(added[added.length - 1]);
+    var extras = [];
+    if(skippedNormal) extras.push(skippedNormal + (skippedNormal === 1 ? " domingo/segunda pulado" : " domingos/segundas pulados") + " (fechamento normal)");
+    if(skippedAlready) extras.push(skippedAlready + (skippedAlready === 1 ? " dia já estava fechado" : " dias já estavam fechados"));
+    var resumo = periodo + (extras.length ? " (" + extras.join("; ") + ")" : "") +
+      ". Esses dias não aceitam agendamento.";
+    closeMsg(resumo + " Salvando online...", true);
+    saveOnline(function(ok, texto){ closeMsg(ok ? resumo + " Salvo online para todos ✓" : texto, ok); });
   });
   $("pn-closed-list").addEventListener("click", function(ev){
     var btn = ev.target.closest ? ev.target.closest("[data-remove-closed]") : null;
@@ -2597,10 +2796,33 @@
     var t = todaySP();
     var dateInput = $("pn-block-date");
     dateInput.min = dateKey(addDays(t, 0));
-    dateInput.max = dateKey(addDays(t, 90));
+    dateInput.max = dateKey(addDays(t, 183));
     if(!dateInput.value) dateInput.value = dateKey(addDays(t, 0));
+    var dateEndInput = $("pn-block-date-end");
+    dateEndInput.max = dateKey(addDays(t, 183));
+    syncRangeEnd("pn-block-date", "pn-block-date-end");
     fillTimeSelect($("pn-block-start"), 900);
     fillTimeSelect($("pn-block-end"), 1020);
+
+    /* botão para desfazer de uma vez um bloqueio criado para vários dias */
+    var groupsBox = $("pn-block-groups"); groupsBox.innerHTML = "";
+    var byGroup = {};
+    blocks.forEach(function(b){
+      if(b.group){ (byGroup[b.group] = byGroup[b.group] || []).push(b); }
+    });
+    Object.keys(byGroup).forEach(function(g){
+      var items = byGroup[g];
+      if(items.length < 2) return;
+      items.sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+      var first = items[0], last = items[items.length - 1];
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "pn-secondary";
+      btn.textContent = "Desbloquear todos deste período (" + items.length + " dias · " +
+        fmtClock(first.start) + " às " + fmtClock(first.end) + " · de " +
+        fmtDateLong(keyToDate(first.date)) + " até " + fmtDateLong(keyToDate(last.date)) + ")";
+      btn.setAttribute("data-remove-block-group", g);
+      groupsBox.appendChild(btn);
+    });
 
     var list = $("pn-block-list"); list.innerHTML = "";
     $("pn-block-empty").hidden = blocks.length > 0;
@@ -2636,25 +2858,30 @@
     if(state.step === 3) renderDays();
     if(state.step === 4) renderTimes();
   }
+  $("pn-block-date").addEventListener("change", function(){ syncRangeEnd("pn-block-date", "pn-block-date-end"); });
   $("pn-add-block").addEventListener("click", function(){
-    var key = $("pn-block-date").value;
-    var dt = key ? keyToDate(key) : null;
-    if(!dt){
-      blockMsg("Escolha a data do bloqueio.", false);
-      $("pn-block-date").focus();
+    var startKey = $("pn-block-date").value;
+    var endKey = $("pn-block-date-end").value || startKey;
+    var err = rangeError(startKey, endKey);
+    if(err === "missing"){
+      blockMsg("Escolha as datas: “Do dia” e “Até o dia”. Para um dia só, deixe as duas iguais.", false);
+      $(startKey ? "pn-block-date-end" : "pn-block-date").focus();
+      return;
+    }
+    if(err === "order"){
+      blockMsg("A data final (“Até o dia”) precisa ser igual ou depois da inicial (“Do dia”). Confira as datas.", false);
+      $("pn-block-date-end").focus();
+      return;
+    }
+    if(err === "long"){
+      blockMsg("Período muito longo: bloqueie no máximo " + MAX_RANGE_DAYS + " dias de uma vez. Divida em dois períodos se precisar de mais.", false);
+      $("pn-block-date-end").focus();
       return;
     }
     var todayKey = dateKey(addDays(todaySP(), 0));
-    if(key < todayKey){
-      blockMsg("Essa data já passou. Escolha hoje ou um dia futuro.", false);
-      return;
-    }
-    if(!(HOURS[dt.wd] && HOURS[dt.wd].length)){
-      blockMsg(capFirst(fmtDateLong(dt)) + " já é dia de fechamento normal (domingo e segunda), não precisa bloquear.", false);
-      return;
-    }
-    if(closures[key]){
-      blockMsg(capFirst(fmtDateLong(dt)) + " já está marcado como dia fechado, não precisa bloquear horários.", false);
+    if(startKey < todayKey){
+      blockMsg("A data inicial já passou. Escolha hoje ou um dia futuro em “Do dia”.", false);
+      $("pn-block-date").focus();
       return;
     }
     var start = parseInt($("pn-block-start").value, 10);
@@ -2664,23 +2891,68 @@
       $("pn-block-end").focus();
       return;
     }
+    var days = rangeDays(startKey, endKey);
     var reason = $("pn-block-reason").value.trim().slice(0,60);
-    blocks.push({
-      id: key + "-" + start + "-" + end + "-" + Date.now(),
-      date: key, start: start, end: end, reason: reason
+    var group = "periodo-" + Date.now();
+    var added = [], skippedNormal = 0, skippedClosed = 0, skippedDup = 0;
+    days.forEach(function(dt){
+      var key = dateKey(dt);
+      if(isNormallyClosed(dt)){ skippedNormal++; return; }
+      if(closures[key]){ skippedClosed++; return; }
+      var dup = blocks.some(function(b){ return b.date === key && b.start === start && b.end === end; });
+      if(dup){ skippedDup++; return; }
+      blocks.push({
+        id: key + "-" + start + "-" + end + "-" + Date.now() + "-" + added.length,
+        date: key, start: start, end: end, reason: reason, group: group
+      });
+      added.push(dt);
     });
+    if(!added.length){
+      blockMsg(days.length === 1 && skippedNormal
+        ? capFirst(fmtDateLong(days[0])) + " já é dia de fechamento normal (domingo e segunda), não precisa bloquear."
+        : days.length === 1 && skippedClosed
+          ? capFirst(fmtDateLong(days[0])) + " já está marcado como dia fechado, não precisa bloquear horários."
+          : days.length === 1
+            ? "Esse horário já está bloqueado em " + fmtDateLong(days[0]) + ", das " + fmtClock(start) + " às " + fmtClock(end) + "."
+            : "Nenhum bloqueio novo nesse período: os dias já estão fechados/bloqueados ou são domingo/segunda (fechamento normal).", false);
+      return;
+    }
     blocks.sort(function(a,b){
       return a.date < b.date ? -1 : a.date > b.date ? 1 : a.start - b.start;
     });
     $("pn-block-reason").value = "";
     refreshAfterBlockChange();
-    blockMsg("Bloqueado: " + fmtDateLong(dt) + ", das " + fmtClock(start) +
-      " às " + fmtClock(end) + (reason ? " (" + reason + ")" : "") +
-      ". No agendamento esse horário aparece como ocupado. Salvando online...", true);
+    var faixa = "das " + fmtClock(start) + " às " + fmtClock(end) + (reason ? " (" + reason + ")" : "");
+    var periodo = added.length === 1
+      ? "Bloqueado: " + fmtDateLong(added[0]) + ", " + faixa
+      : "Bloqueados " + added.length + " dias, de " + fmtDateLong(added[0]) +
+        " até " + fmtDateLong(added[added.length - 1]) + ", sempre " + faixa;
+    var extras = [];
+    if(skippedNormal) extras.push(skippedNormal + (skippedNormal === 1 ? " domingo/segunda pulado" : " domingos/segundas pulados") + " (fechamento normal)");
+    if(skippedClosed) extras.push(skippedClosed + (skippedClosed === 1 ? " dia já fechado pulado" : " dias já fechados pulados"));
+    if(skippedDup) extras.push(skippedDup + (skippedDup === 1 ? " dia já tinha esse bloqueio" : " dias já tinham esse bloqueio"));
+    var resumo = periodo + (extras.length ? " (" + extras.join("; ") + ")" : "") +
+      ". No agendamento esses horários aparecem como ocupados.";
+    blockMsg(resumo + " Salvando online...", true);
+    saveOnline(function(ok, texto){
+      blockMsg(ok ? resumo + " Salvo online para todos ✓" : texto, ok);
+    });
+  });
+  $("pn-block-groups").addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("[data-remove-block-group]") : null;
+    if(!btn) return;
+    var group = btn.getAttribute("data-remove-block-group");
+    var removed = blocks.filter(function(b){ return b.group === group; });
+    if(!removed.length) return;
+    blocks = blocks.filter(function(b){ return b.group !== group; });
+    refreshAfterBlockChange();
+    var first = removed[0];
+    blockMsg("Desbloqueados " + removed.length + " dias do período, das " +
+      fmtClock(first.start) + " às " + fmtClock(first.end) +
+      ". Os horários voltaram a ficar livres para agendar. Salvando online...", true);
     saveOnline(function(ok, texto){
       blockMsg(ok
-        ? "Bloqueio salvo online para todos ✓ " + capFirst(fmtDateLong(dt)) + ", das " +
-          fmtClock(start) + " às " + fmtClock(end) + " aparece ocupado no aplicativo."
+        ? "Desbloqueio do período salvo online para todos ✓ Os horários voltaram a ficar livres no aplicativo."
         : texto, ok);
     });
   });
