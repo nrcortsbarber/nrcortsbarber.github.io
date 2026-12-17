@@ -12,13 +12,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#050507; --bg2:#0a0a12; --card:#0e0e17; --card2:#141423;
-    --line:rgba(110,160,255,.28); --line2:rgba(255,255,255,.11);
-    --txt:#ffffff; --mut:#c7ccdd; --dim:#98a0b5;
-    --blue:#0b4dff; --cyan:#19c8ff; --red:#ff1e4d; --magenta:#ff2ea6;
-    --grad:linear-gradient(90deg,#0b4dff 0%,#19c8ff 30%,#7b2ff7 55%,#ff1e4d 82%,#ff2ea6 100%);
+    --bg:#07080d; --bg2:#0b0d14; --card:#10121b; --card2:#151826;
+    --line:rgba(96,150,255,.32); --line2:rgba(255,255,255,.10);
+    --txt:#ffffff; --mut:#c9cede; --dim:#99a1b5;
+    --blue:#0757ff; --cyan:#3db9ff; --red:#f11f4b; --magenta:#ff3355;
+    --grad:linear-gradient(92deg,#0757ff 0%,#1593ff 38%,#c9184a 78%,#f11f4b 100%);
     --r:18px;
     --nav-h:68px;
+    --shadow:0 18px 44px rgba(0,0,0,.34);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-bottom:250px}
@@ -40,9 +41,14 @@
   .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:46px 0 16px}
   .sec-head p{margin:7px 0 0;color:var(--mut);font-size:14.5px;line-height:1.5;max-width:52ch}
   .kicker{
-    display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin:0 0 7px;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 7px;
+    color:var(--cyan);
   }
+  button,a,input,select{transition:border-color .16s ease,background-color .16s ease,color .16s ease,filter .16s ease,transform .16s ease}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+    outline:3px solid rgba(61,185,255,.55);outline-offset:3px;
+  }
+  button:disabled{cursor:not-allowed}
 
   /* ---------- HERO ---------- */
   .hero{position:relative;min-height:min(100svh,820px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#000}
@@ -77,7 +83,7 @@
   }
   .chip svg{width:15px;height:15px;color:var(--cyan)}
   .chip:nth-child(2) svg{color:var(--magenta)}
-  .chip:nth-child(3) svg{color:#b78bff}
+  .chip:nth-child(3) svg{color:#8fb7ff}
   .chip b{color:#fff}
   .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
   .btn{
@@ -86,15 +92,16 @@
     transition:transform .15s ease, filter .15s ease;
   }
   .btn:active{transform:scale(.98)}
-  .btn-grad{background:var(--grad);color:#fff;box-shadow:0 12px 32px rgba(80,40,220,.42)}
-  .btn-grad:hover{filter:brightness(1.1)}
+  .btn-grad{background:var(--grad);color:#fff;box-shadow:0 12px 30px rgba(7,87,255,.28)}
+  .btn-grad:hover{filter:brightness(1.08)}
+  .btn:disabled{opacity:.58;filter:saturate(.65);box-shadow:none}
   .btn-ghost{background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.32);color:#fff;backdrop-filter:blur(8px)}
   .btn svg{width:19px;height:19px}
 
   /* ---------- QUICK STRIP ---------- */
   .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
   .strip .cell{background:var(--card);border:1px solid var(--line2);border-top:3px solid var(--cyan);border-radius:var(--r);padding:16px 14px;text-align:center}
-  .strip .cell:nth-child(2){border-top-color:#7b2ff7}
+  .strip .cell:nth-child(2){border-top-color:#5b7cff}
   .strip .cell:nth-child(3){border-top-color:var(--magenta)}
   .strip .big{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:29px;color:#fff;line-height:1.05}
   .strip .lbl{font-size:12px;color:var(--mut);font-weight:600;margin-top:5px;line-height:1.35}
@@ -119,8 +126,7 @@
   .combo .desc{color:var(--mut);font-size:14px;line-height:1.5;margin:0}
   .combo .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
   .price{
-    font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:37px;line-height:1;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:37px;line-height:1;color:#fff;
   }
   .price small{font-size:15px;color:var(--mut);font-family:"Archivo",sans-serif;font-weight:600}
   .dur{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-size:13px;font-weight:600;margin-top:5px}
@@ -144,7 +150,7 @@
     flex:0 0 auto;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
     background:rgba(25,200,255,.13);color:var(--cyan);
   }
-  .svc:nth-child(even) .ico{background:rgba(255,46,166,.13);color:var(--magenta)}
+  .svc:nth-child(even) .ico{background:rgba(241,31,75,.13);color:var(--magenta)}
   .svc .ico svg{width:23px;height:23px}
   .svc .info{flex:1;min-width:0}
   .svc h3{margin:0;font-size:16.5px;font-weight:800}
@@ -152,8 +158,7 @@
   .svc .meta svg{width:13px;height:13px}
   .svc .right{text-align:right;flex:0 0 auto}
   .svc .p{
-    font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:26px;line-height:1;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:26px;line-height:1;color:#fff;
   }
   .svc .book{
     display:inline-flex;align-items:center;min-height:40px;padding:0 16px;margin-top:7px;
@@ -207,13 +212,12 @@
   .panel{background:var(--card);border:1px solid var(--line2);border-radius:22px;padding:24px}
   .score{display:flex;align-items:center;gap:18px}
   .score .num{
-    font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:72px;line-height:.95;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:72px;line-height:.95;color:#fff;
   }
   .stars{display:flex;gap:3px;color:var(--magenta)}
   .stars svg{width:21px;height:21px}
   .stars svg:nth-child(-n+2){color:var(--cyan)}
-  .stars svg:nth-child(3){color:#9b5cff}
+  .stars svg:nth-child(3){color:#5b7cff}
   .score p{margin:7px 0 0;color:var(--mut);font-size:14px;line-height:1.5}
   .panel .link{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:12px;color:var(--cyan);font-weight:800;font-size:14.5px}
   .panel .link svg{width:16px;height:16px;color:var(--magenta)}
@@ -244,7 +248,7 @@
   footer b{color:var(--mut)}
 
   /* ---------- AGENDAMENTO ---------- */
-  .bk-card{background:var(--card);border:1px solid var(--line2);border-radius:24px;padding:22px}
+  .bk-card{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
   .bk-steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 20px;padding:0}
   .bk-steps button{
     width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);
@@ -269,8 +273,7 @@
   .bk-opt .name{display:block;font-size:15.5px;font-weight:800;line-height:1.3}
   .bk-opt .meta{display:block;color:var(--mut);font-size:13px;font-weight:600;margin-top:3px}
   .bk-opt .val{
-    font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:24px;white-space:nowrap;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:24px;white-space:nowrap;color:#fff;
   }
   .bk-opt .check{
     flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);
@@ -368,12 +371,35 @@
   .bk-summary dd{margin:0;font-weight:800;text-align:right}
   .bk-summary .total{border-top:1px solid var(--line2);padding-top:11px;align-items:center}
   .bk-summary .total dd{
-    font-family:"Playfair Display",Georgia,serif;font-size:30px;line-height:1;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    font-family:"Playfair Display",Georgia,serif;font-size:30px;line-height:1;color:#fff;
   }
+  .bk-alert{
+    display:none;margin:0 0 16px;padding:14px 16px;border-radius:14px;
+    background:rgba(241,31,75,.13);border:1px solid rgba(241,31,75,.48);
+    color:#ffd7df;font-size:14.5px;font-weight:700;line-height:1.5;
+  }
+  .bk-alert.show{display:block}
+  .bk-success{text-align:center;padding:12px 2px 4px}
+  .bk-success-badge{
+    width:76px;height:76px;margin:4px auto 18px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(145deg,#0b8f5a,#16b978);color:#fff;
+    box-shadow:0 16px 34px rgba(22,185,120,.28),inset 0 0 0 1px rgba(255,255,255,.24);
+  }
+  .bk-success-badge svg{width:38px;height:38px}
+  .bk-success h3{
+    font-family:"Playfair Display",Georgia,serif;font-size:clamp(32px,7vw,44px);
+    line-height:1.08;margin:0 0 10px;
+  }
+  .bk-success .hint{max-width:54ch;margin-left:auto;margin-right:auto}
+  .bk-success .bk-summary{text-align:left;max-width:620px;margin:20px auto 16px}
+  .bk-success-actions{display:grid;gap:10px;max-width:620px;margin:0 auto}
+  @media(min-width:620px){.bk-success-actions{grid-template-columns:1fr 1fr}}
+  .bk-success-actions .btn{width:100%;border:none;cursor:pointer;font-family:inherit}
+  .bk-confirm[disabled]{opacity:.62;cursor:wait}
   .bk-confirm{width:100%;min-height:60px;font-size:16.5px;border:none;cursor:pointer;font-family:inherit}
   .bk-pay-note{text-align:center;color:var(--dim);font-size:13px;margin:12px 0 0;line-height:1.5}
   .bk-nav{display:flex;gap:10px;margin-top:20px}
+  .bk-nav[hidden]{display:none}
   .bk-nav button{
     min-height:52px;border-radius:14px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;padding:0 22px;
   }
@@ -468,10 +494,10 @@
   .pn-toggle{
     width:100%;min-height:62px;border:none;border-radius:16px;cursor:pointer;font-family:inherit;
     font-size:17px;font-weight:800;color:#fff;padding:10px 16px;line-height:1.25;
-    background:linear-gradient(90deg,#c40f45,#ff1e4d 55%,#ff2ea6);
+    background:linear-gradient(90deg,#c40f45,#ff1e4d 55%,#f11f4b);
     box-shadow:0 12px 30px rgba(255,30,77,.35);
   }
-  .pn-toggle.reopen{background:var(--grad);box-shadow:0 12px 30px rgba(80,40,220,.4)}
+  .pn-toggle.reopen{background:var(--grad);box-shadow:0 12px 30px rgba(7,87,255,.32)}
   .pn-toggle:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
   .pn-secondary{
     width:100%;min-height:50px;margin-top:10px;border-radius:14px;cursor:pointer;font-family:inherit;
@@ -517,7 +543,7 @@
     background:
       radial-gradient(620px 380px at 0% 0%,rgba(11,77,255,.34),transparent 62%),
       radial-gradient(620px 380px at 100% 12%,rgba(255,30,77,.3),transparent 62%),
-      radial-gradient(700px 460px at 50% 110%,rgba(123,47,247,.22),transparent 65%),
+      radial-gradient(700px 460px at 50% 110%,rgba(7,87,255,.18),transparent 65%),
       var(--bg);
   }
   .panel-wrap{max-width:720px;margin:0 auto;padding:30px 18px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -560,9 +586,20 @@
     text-decoration:underline;text-underline-offset:3px;
   }
   .panel-note{
-    color:var(--mut);font-size:13.5px;line-height:1.55;background:rgba(11,77,255,.12);
-    border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:0 0 8px;
+    color:#dceaff;font-size:13.5px;font-weight:650;line-height:1.55;background:rgba(7,87,255,.13);
+    border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:0 0 14px;
   }
+  .panel-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 6px}
+  .panel-stat{
+    background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line2);
+    border-radius:18px;padding:16px 12px;text-align:center;box-shadow:var(--shadow);
+  }
+  .panel-stat b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:32px;line-height:1;color:#fff}
+  .panel-stat span{display:block;margin-top:6px;color:var(--mut);font-size:12px;font-weight:750;line-height:1.35}
+  .panel-stat:first-child{border-top:3px solid var(--cyan)}
+  .panel-stat:nth-child(2){border-top:3px solid #7d8cff}
+  .panel-stat:nth-child(3){border-top:3px solid var(--red)}
+  @media(max-width:420px){.panel-stat{padding:14px 7px}.panel-stat b{font-size:27px}.panel-stat span{font-size:11px}}
   .panel-sec-title{
     font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:27px;line-height:1.15;
     margin:30px 0 14px;letter-spacing:.01em;
@@ -575,22 +612,7 @@
   .appt-item .what{display:block;color:var(--mut);font-size:13.5px;font-weight:600;line-height:1.5;margin-top:3px}
   .appt-item .when{display:block;font-size:14px;font-weight:800;line-height:1.45;margin-top:5px;color:var(--cyan)}
   .appt-item .acts{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
-  .gh-status{display:none;font-size:14px;font-weight:800;line-height:1.55;margin:14px 0 0}
-  .gh-status.show{display:block}
-  .gh-btns{display:grid;gap:10px;margin-top:4px}
-  @media(min-width:560px){.gh-btns{grid-template-columns:1fr 1fr}}
-  .gh-btns .btn{width:100%;border:none;cursor:pointer;font-family:inherit;min-height:52px;font-size:15px}
-  .gh-remove-key{
-    display:block;margin:12px auto 0;background:none;border:none;color:var(--dim);
-    font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:44px;padding:0 10px;
-    text-decoration:underline;text-underline-offset:3px;
-  }
-  .gh-remove-key[hidden]{display:none}
   .manual-title{margin:22px 0 6px;font-size:16.5px;font-weight:800}
-  .appt-wa{
-    display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;
-    border-radius:12px;background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;
-  }
   @media(max-width:560px){
     .panel-wrap{padding-top:22px}
     .panel-head{flex-wrap:wrap;gap:12px}
@@ -621,7 +643,7 @@
   .bottom-nav a.book-main{
     background:var(--grad);color:#fff;
     font-size:13.5px;font-weight:800;min-height:56px;border-radius:17px;
-    box-shadow:0 10px 26px rgba(80,40,220,.45);
+    box-shadow:0 10px 26px rgba(7,87,255,.34);
   }
   .bottom-nav a.book-main svg{width:22px;height:22px}
   @media (max-width:560px){
@@ -663,9 +685,9 @@
           <clipPath id="logoClip"><circle cx="210" cy="170" r="148"/></clipPath>
           <filter id="nebBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>
           <linearGradient id="bandGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#0b4dff"/><stop offset=".3" stop-color="#19c8ff"/>
-            <stop offset=".55" stop-color="#7b2ff7"/><stop offset=".82" stop-color="#ff1e4d"/>
-            <stop offset="1" stop-color="#ff2ea6"/>
+            <stop offset="0" stop-color="#0b4dff"/><stop offset=".3" stop-color="#1593ff"/>
+            <stop offset=".55" stop-color="#5b7cff"/><stop offset=".82" stop-color="#ff1e4d"/>
+            <stop offset="1" stop-color="#f11f4b"/>
           </linearGradient>
           <pattern id="poleBlue" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
             <rect width="13" height="13" fill="#ffffff"/><rect width="6.5" height="13" fill="#0b4dff"/>
@@ -677,10 +699,10 @@
         <circle cx="210" cy="170" r="148" fill="#04040c"/>
         <g clip-path="url(#logoClip)" filter="url(#nebBlur)">
           <ellipse cx="112" cy="112" rx="118" ry="96" fill="#0b4dff" opacity=".9"/>
-          <ellipse cx="86" cy="205" rx="92" ry="82" fill="#19c8ff" opacity=".55"/>
+          <ellipse cx="86" cy="205" rx="92" ry="82" fill="#1593ff" opacity=".55"/>
           <ellipse cx="314" cy="108" rx="112" ry="94" fill="#ff1e6e" opacity=".85"/>
           <ellipse cx="336" cy="218" rx="92" ry="80" fill="#ff2a1e" opacity=".5"/>
-          <ellipse cx="210" cy="168" rx="96" ry="86" fill="#5b1ecf" opacity=".45"/>
+          <ellipse cx="210" cy="168" rx="96" ry="86" fill="#123a8f" opacity=".45"/>
         </g>
         <g clip-path="url(#logoClip)" fill="#ffffff">
           <circle cx="118" cy="66" r="2.2" opacity=".9"/><circle cx="168" cy="44" r="1.6" opacity=".7"/>
@@ -750,7 +772,7 @@
       <div>
         <p class="kicker">Agendamento online</p>
         <h2 class="sec" id="agendar-t">Agende seu horário</h2>
-        <p>Escolha o serviço, o barbeiro, o dia e o horário aqui mesmo. No final, a confirmação vai direto para o WhatsApp da barbearia.</p>
+        <p>Escolha o serviço, o barbeiro, o dia e o horário aqui mesmo. Ao confirmar, seu horário fica reservado na hora e aparece direto no painel da barbearia.</p>
       </div>
     </div>
     <div class="bk-card">
@@ -807,32 +829,51 @@
       <div class="bk-panel" data-panel="4" hidden>
         <h3>Escolha o horário</h3>
         <p class="hint" id="bk-time-hint">Horários livres para o serviço escolhido.</p>
+        <p class="bk-alert" id="bk-time-alert" role="alert"></p>
         <div class="bk-times" id="bk-times"></div>
         <p class="bk-empty" id="bk-time-empty" hidden>Não há mais horários livres neste dia para esse serviço. Volte e escolha outro dia.</p>
       </div>
 
       <div class="bk-panel" data-panel="5" hidden>
         <h3>Seus dados</h3>
-        <p class="hint">Para a barbearia confirmar seu horário pelo WhatsApp.</p>
+        <p class="hint">Seu nome e celular ficam no painel da barbearia, junto com o horário reservado.</p>
+        <p class="bk-alert" id="bk-confirm-alert" role="alert"></p>
         <div class="bk-field">
           <label for="bk-name">Seu nome</label>
           <input id="bk-name" type="text" autocomplete="name" placeholder="Ex.: Carlos Silva" />
           <p class="bk-err" id="bk-name-err">Digite seu nome para continuar.</p>
         </div>
         <div class="bk-field">
-          <label for="bk-phone">Seu WhatsApp (com DDD)</label>
+          <label for="bk-phone">Seu celular (com DDD)</label>
           <input id="bk-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ex.: (11) 98765-4321" />
-          <p class="bk-err" id="bk-phone-err">Digite um WhatsApp válido com DDD, ex.: (11) 98765-4321.</p>
+          <p class="bk-err" id="bk-phone-err">Digite um celular válido com DDD, ex.: (11) 98765-4321.</p>
         </div>
         <div class="bk-summary">
           <h4>Resumo do agendamento</h4>
           <dl id="bk-summary"></dl>
         </div>
-        <a class="btn btn-grad bk-confirm" id="bk-confirm" href="#" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
-          Confirmar agendamento
-        </a>
-        <p class="bk-pay-note">Ao confirmar, o WhatsApp abre com a mensagem pronta — é só enviar. Pagamento no local, cartão aceito.</p>
+        <button type="button" class="btn btn-grad bk-confirm" id="bk-confirm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          <span id="bk-confirm-label">Confirmar agendamento</span>
+        </button>
+        <p class="bk-pay-note">Ao confirmar, o horário já fica reservado para você no painel da barbearia. Pagamento no local, cartão aceito.</p>
+      </div>
+
+      <div class="bk-panel bk-success" data-panel="6" hidden aria-live="polite">
+        <div class="bk-success-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+        </div>
+        <h3>Horário marcado!</h3>
+        <p class="hint">Pronto: seu horário já ficou reservado e entrou direto no painel da barbearia. É só chegar no horário combinado.</p>
+        <div class="bk-summary">
+          <h4>Seu agendamento</h4>
+          <dl id="bk-success-summary"></dl>
+        </div>
+        <div class="bk-success-actions">
+          <button type="button" class="btn btn-grad" id="bk-again">Fazer outro agendamento</button>
+          <a class="btn btn-ghost" href="#inicio">Voltar ao início</a>
+        </div>
+        <p class="bk-pay-note">Precisa mudar ou cancelar? Fale com a barbearia pelo Instagram @nrcortsbarber.</p>
       </div>
 
       <div class="bk-nav">
@@ -1059,7 +1100,7 @@
 
   <footer>
     <b>NR Cort's Barber</b> · Av. Presidente Castelo Branco, 3061 — Mauá/SP<br>
-    Agende pelo aplicativo e confirme pelo WhatsApp. Preços e horários podem mudar — confirme ao agendar.<br>
+    Agende pelo aplicativo: o horário fica reservado na hora, direto no painel da barbearia.<br>
     <button type="button" class="pn-open" id="pn-open">Painel do Natã</button>
   </footer>
 </main>
@@ -1089,41 +1130,30 @@
           <input id="pn-password" type="password" autocomplete="current-password" placeholder="Sua senha" />
         </div>
         <p class="bk-err" id="pn-login-err" role="alert">E-mail ou senha incorretos. Confira e tente novamente.</p>
-        <button type="submit" class="btn btn-grad panel-enter">Entrar</button>
+        <button type="submit" class="btn btn-grad panel-enter" id="pn-login-btn">Entrar</button>
       </form>
       <button type="button" class="panel-back" id="pn-back-site">← Voltar ao aplicativo</button>
     </div>
 
     <div id="pn-edit-view" hidden>
-      <p class="panel-note">As alterações são salvas online no GitHub e valem para todos os clientes.</p>
-
-      <h3 class="panel-sec-title">Salvar online no <em>GitHub</em></h3>
-      <div class="pn-sec" aria-labelledby="pn-gh-t">
-        <h4 id="pn-gh-t" class="sr-only">Salvar online no GitHub</h4>
-        <p class="pn-status">Cole a <b>chave de salvamento</b> uma única vez neste aparelho. Depois disso, preços, dias fechados, bloqueios e agendamentos são gravados online no GitHub e valem na hora para todos os clientes.</p>
-        <div class="pn-field">
-          <label for="pn-gh-key">Chave de salvamento (token do GitHub)</label>
-          <input id="pn-gh-key" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Cole a chave aqui" />
-        </div>
-        <div class="gh-btns">
-          <button type="button" class="btn btn-grad" id="pn-gh-save-key">Salvar chave</button>
-          <button type="button" class="btn pn-restore" id="pn-gh-save-now">Salvar online agora</button>
-        </div>
-        <button type="button" class="gh-remove-key" id="pn-gh-remove-key" hidden>Apagar a chave deste aparelho</button>
-        <p class="gh-status" id="pn-gh-status" role="status"></p>
+      <p class="panel-note">As alterações valem na hora para todos os clientes.</p>
+      <div class="panel-stats" aria-label="Resumo do painel">
+        <div class="panel-stat"><b id="pn-stat-today">—</b><span>Agendamentos hoje</span></div>
+        <div class="panel-stat"><b id="pn-stat-upcoming">—</b><span>Próximos agendamentos</span></div>
+        <div class="panel-stat"><b id="pn-stat-closed">—</b><span>Dias fechados</span></div>
       </div>
 
       <h3 class="panel-sec-title">Agendamentos</h3>
       <div class="pn-sec" aria-labelledby="pn-appts-t">
         <h4 id="pn-appts-t" class="sr-only">Agendamentos confirmados</h4>
-        <p class="pn-status">Horários confirmados pelo aplicativo e agendamentos adicionados manualmente, em ordem de dia e horário. Ao cancelar, o horário volta a ficar livre para todos.</p>
+        <p class="pn-status">Agendamentos feitos pelos clientes no aplicativo e os adicionados manualmente, em ordem de dia e horário. Ao cancelar, o horário volta a ficar livre para todos.</p>
         <ul class="pn-closed-list" id="pn-appt-list"></ul>
         <p class="pn-empty" id="pn-appt-empty">Nenhum agendamento por aqui ainda. Quando um cliente confirmar pelo aplicativo, ou você adicionar um agendamento manual abaixo, ele aparece nesta lista.</p>
         <p class="pn-close-msg" id="pn-appt-msg" role="status"></p>
 
         <hr class="pn-divider" />
         <h4 class="manual-title">Adicionar agendamento</h4>
-        <p class="pn-status">Cliente que marcou pelo WhatsApp, telefone ou pessoalmente: adicione aqui e o horário fica ocupado para todos no aplicativo. Nome e WhatsApp ficam só neste aparelho — online vai apenas o horário ocupado.</p>
+        <p class="pn-status">Cliente que marcou por telefone ou pessoalmente: adicione aqui e o horário fica ocupado para todos no aplicativo.</p>
         <div class="pn-field">
           <label for="pn-manual-client">Nome do cliente</label>
           <input id="pn-manual-client" type="text" maxlength="80" placeholder="Ex.: Carlos Silva" autocomplete="off" />
@@ -1143,7 +1173,7 @@
           </div>
         </div>
         <div class="pn-field">
-          <label for="pn-manual-phone">WhatsApp do cliente (opcional)</label>
+          <label for="pn-manual-phone">Celular do cliente (opcional)</label>
           <input id="pn-manual-phone" type="tel" inputmode="tel" maxlength="20" placeholder="Ex.: (11) 98765-4321" autocomplete="off" />
         </div>
         <button type="button" class="pn-toggle reopen" id="pn-manual-add">Adicionar agendamento</button>
@@ -1225,7 +1255,7 @@
       <h3 class="panel-sec-title">Preços</h3>
       <div class="pn-sec" aria-labelledby="pn-prices-t">
         <h4 id="pn-prices-t" class="sr-only">Preços e durações</h4>
-        <p class="pn-status">Altere o preço e a duração de cada serviço e toque em <b>Salvar alterações</b>. Os novos valores são salvos online no GitHub e valem para todos os clientes.</p>
+        <p class="pn-status">Altere o preço e a duração de cada serviço e toque em <b>Salvar alterações</b>. Os novos valores valem na hora para todos os clientes.</p>
         <div id="pn-list"></div>
       <div class="pn-actions">
         <button type="button" class="btn btn-grad" id="pn-save">Salvar alterações</button>
@@ -1399,11 +1429,98 @@
 <script>
 (function(){
   "use strict";
-  var WA_NUMBER = "5511959987044";
-  var PANEL_EMAIL = "natan@nrcortsbarber.com.br";
-  var PANEL_PASS = "natan123";
-  var SESSION_KEY = "nr-corts-painel-sessao-v1";
+  /* Base online (Supabase): agendamentos, configuração e login do painel.
+     A chave abaixo é a publishable (pública), feita para ficar no aplicativo. */
+  var SUPABASE_URL = "https://xkldhvrtdqqerllxquaw.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_kC4fSTFkwpqXV29FJu-98g_XC5PVf9D";
+  var SESSION_KEY = "nr-corts-painel-sessao-v2";
   var LS_KEY = "nr-corts-valores-v1";
+
+  function loadSession(){
+    try{
+      var s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      if(s && s.access_token) return s;
+    }catch(e){}
+    return null;
+  }
+  function saveSession(s){
+    try{
+      if(s && s.access_token) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      else localStorage.removeItem(SESSION_KEY);
+    }catch(e){}
+  }
+  function accessToken(){
+    var s = loadSession();
+    return s ? s.access_token : "";
+  }
+  function sbHeaders(token, extra){
+    var h = {
+      "apikey": SUPABASE_KEY,
+      "Authorization": "Bearer " + (token || SUPABASE_KEY),
+      "Content-Type": "application/json"
+    };
+    if(extra) Object.keys(extra).forEach(function(k){ h[k] = extra[k]; });
+    return h;
+  }
+  function sbErrorText(data, status){
+    if(data && typeof data === "object"){
+      return String(data.message || data.error_description || data.error || data.details || data.hint || ("erro " + status));
+    }
+    return "erro " + status;
+  }
+  /* fetch para a base; devolve {ok, status, data}. Com auth=true usa o token
+     do painel e tenta renovar a sessão uma vez se ela tiver expirado. */
+  function sbFetch(path, options){
+    options = options || {};
+    var token = options.auth ? accessToken() : "";
+    var init = {
+      method: options.method || "GET",
+      headers: sbHeaders(token, options.headers),
+      cache: "no-store"
+    };
+    if(options.body !== undefined) init.body = JSON.stringify(options.body);
+    return fetch(SUPABASE_URL + path, init).then(function(r){
+      return r.text().then(function(text){
+        var data = null;
+        if(text){ try{ data = JSON.parse(text); }catch(e){ data = text; } }
+        if(r.status === 401 && options.auth && !options.retried){
+          return refreshSession().then(function(renewed){
+            if(renewed){
+              var again = {};
+              Object.keys(options).forEach(function(k){ again[k] = options[k]; });
+              again.retried = true;
+              return sbFetch(path, again);
+            }
+            return {ok:false, status:r.status, data:data};
+          });
+        }
+        return {ok:r.ok, status:r.status, data:data};
+      });
+    });
+  }
+  function refreshSession(){
+    var s = loadSession();
+    if(!s || !s.refresh_token) return Promise.resolve(false);
+    return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: sbHeaders(""),
+      body: JSON.stringify({refresh_token: s.refresh_token})
+    }).then(function(r){
+      return r.json().catch(function(){ return null; }).then(function(data){
+        if(r.ok && data && data.access_token){
+          saveSession({
+            access_token: data.access_token,
+            refresh_token: data.refresh_token || s.refresh_token,
+            expires_at: data.expires_at || null,
+            email: (data.user && data.user.email) || s.email || ""
+          });
+          return true;
+        }
+        saveSession(null);
+        return false;
+      });
+    }).catch(function(){ return false; });
+  }
 
   var SERVICES = [
     {id:"combo-degrade-desenhada", group:"Combos", name:"Corte degradê + barba desenhada", price:60, dur:65},
@@ -1549,73 +1666,138 @@
   loadBlocks();
 
 
-  /* ---------- agendamentos confirmados neste aparelho ---------- */
-  var APPT_KEY = "nr-corts-agendamentos-v1";
-  var appointments = [];
-  function loadAppointments(){
-    appointments = [];
-    try{
-      var raw = JSON.parse(localStorage.getItem(APPT_KEY) || "null");
-      if(Array.isArray(raw)){
-        raw.forEach(function(a){
-          if(a && keyToDate(a.date) && isFinite(a.time) && a.client && a.service){
-            appointments.push({
-              id: String(a.id || (a.date + "-" + a.time + "-" + a.client)),
-              client: String(a.client).slice(0,80),
-              serviceId: String(a.serviceId || ""),
-              service: String(a.service).slice(0,90),
-              price: isFinite(a.price) ? Number(a.price) : 0,
-              barber: String(a.barber || "").slice(0,60),
-              date: a.date, time: Number(a.time),
-              end: isFinite(a.end) ? Number(a.end) : Number(a.time) + 30,
-              phone: String(a.phone || "").slice(0,30),
-              phoneDigits: String(a.phoneDigits || "").replace(/\D/g,"").slice(0,13)
-            });
-          }
-        });
-      }
-    }catch(e){}
-    var todayKey = dateKey(addDays(todaySP(), 0)), before = appointments.length;
-    appointments = appointments.filter(function(a){ return a.date >= todayKey; });
+  /* ---------- agendamentos e horários ocupados (base online) ---------- */
+  var appointments = [];      /* lista completa, só no painel logado */
+  var occupiedSlots = [];     /* dia/horário/duração públicos, p/ marcar ocupado */
+  var appointmentsLoaded = false;
+
+  function parseTimeVal(v){
+    if(isFinite(v) && v !== "" && v !== null) return Number(v);
+    if(typeof v === "string"){
+      var m = v.trim().match(/^(\d{1,2})[:h](\d{2})?/);
+      if(m) return (+m[1]) * 60 + (+(m[2] || 0));
+    }
+    return NaN;
+  }
+  function timeToHHMM(min){
+    return pad2(Math.floor(min / 60)) + ":" + pad2(min % 60);
+  }
+  function sortAppointments(){
     appointments.sort(function(a,b){
       return a.date < b.date ? -1 : a.date > b.date ? 1 : a.time - b.time;
     });
-    if(appointments.length !== before){
-      try{ localStorage.setItem(APPT_KEY, JSON.stringify(appointments)); }catch(e){}
+  }
+  function updatePanelStats(){
+    var todayEl = $("pn-stat-today"), upEl = $("pn-stat-upcoming"), closedEl = $("pn-stat-closed");
+    if(!todayEl || !upEl || !closedEl) return;
+    var todayKey = dateKey(addDays(todaySP(), 0));
+    if(appointmentsLoaded){
+      todayEl.textContent = appointments.filter(function(a){ return a.date === todayKey; }).length;
+      upEl.textContent = appointments.length;
+    }else{
+      todayEl.textContent = "—";
+      upEl.textContent = "—";
     }
+    closedEl.textContent = Object.keys(closures).filter(function(k){ return k >= todayKey; }).length;
   }
-  function saveAppointments(){
-    try{ localStorage.setItem(APPT_KEY, JSON.stringify(appointments)); }catch(e){}
-  }
-  function isBooked(dt, start, dur, exceptPhone, exceptServiceId){
+  /* horário já reservado na base (considerando a duração de cada atendimento) */
+  function isBooked(dt, start, dur){
     if(!dt) return false;
-    var key = dateKey(dt);
-    for(var i=0;i<appointments.length;i++){
-      var a = appointments[i];
-      if(a.date !== key) continue;
-      if(exceptPhone && a.phoneDigits === exceptPhone && a.serviceId === exceptServiceId &&
-         a.time === start) continue;
-      if(start < a.end && a.time < start + dur) return true;
+    var key = dateKey(dt), i, a;
+    for(i=0;i<occupiedSlots.length;i++){
+      a = occupiedSlots[i];
+      if(a.date === key && start < a.end && a.time < start + dur) return true;
+    }
+    for(i=0;i<appointments.length;i++){
+      a = appointments[i];
+      if(a.date === key && start < a.end && a.time < start + dur) return true;
     }
     return false;
   }
-  function recordAppointment(){
-    var s = svc(state.service), digits = phoneDigits();
-    var rec = {
-      id: dateKey(state.date) + "-" + state.time + "-" + digits,
-      client: $("bk-name").value.trim(),
-      serviceId: s.id, service: s.name, price: priceOf(s.id),
-      barber: state.barber, date: dateKey(state.date), time: state.time,
-      end: state.time + durOf(s.id),
-      phone: $("bk-phone").value.trim(), phoneDigits: digits
+  function loadOccupied(){
+    if(!window.fetch) return Promise.resolve(false);
+    return sbFetch("/rest/v1/horarios_ocupados?select=dia,horario,duracao")
+      .then(function(res){
+        if(!res.ok || !Array.isArray(res.data)) return false;
+        var todayKey = dateKey(addDays(todaySP(), 0));
+        occupiedSlots = [];
+        res.data.forEach(function(row){
+          if(!row) return;
+          var dia = String(row.dia || "").slice(0,10);
+          var time = parseTimeVal(row.horario);
+          var dur = isFinite(row.duracao) ? Number(row.duracao) : 30;
+          if(keyToDate(dia) && dia >= todayKey && isFinite(time) && dur > 0){
+            occupiedSlots.push({date:dia, time:time, end:time + dur});
+          }
+        });
+        if(state.step === 3) renderDays();
+        if(state.step === 4) renderTimes();
+        return true;
+      })
+      .catch(function(){ return false; });
+  }
+  function mapAppointmentRow(row){
+    if(!row) return null;
+    var dia = String(row.dia || "").slice(0,10);
+    var time = parseTimeVal(row.horario);
+    if(!keyToDate(dia) || !isFinite(time)) return null;
+    var dur = isFinite(row.duracao) && Number(row.duracao) > 0 ? Number(row.duracao) : 30;
+    var phone = String(row.whatsapp || "").slice(0,30);
+    var digits = phone.replace(/\D/g,"");
+    if((digits.length === 12 || digits.length === 13) && digits.indexOf("55") === 0) digits = digits.slice(2);
+    var serviceName = String(row.servico || "Atendimento").slice(0,90);
+    var found = null;
+    SERVICES.forEach(function(s){ if(s.name === serviceName) found = s; });
+    return {
+      id: row.id,
+      client: String(row.cliente || "").slice(0,80),
+      serviceId: found ? found.id : "",
+      service: serviceName,
+      price: isFinite(row.valor) ? Number(row.valor) : 0,
+      barber: String(row.barbeiro || "").slice(0,60),
+      date: dia, time: time, end: time + dur, dur: dur,
+      phone: phone, phoneDigits: digits.slice(0,11)
     };
-    appointments = appointments.filter(function(a){ return a.id !== rec.id; });
-    appointments.push(rec);
-    appointments.sort(function(a,b){
-      return a.date < b.date ? -1 : a.date > b.date ? 1 : a.time - b.time;
-    });
-    saveAppointments();
-    renderAppointments();
+  }
+  function loadPanelAppointments(){
+    if(!accessToken()) return Promise.resolve(false);
+    var empty = $("pn-appt-empty");
+    if(empty && !appointmentsLoaded){
+      empty.hidden = false;
+      empty.textContent = "Carregando agendamentos...";
+    }
+    return sbFetch("/rest/v1/agendamentos?cancelado=eq.false&order=dia.asc,horario.asc", {auth:true})
+      .then(function(res){
+        if(res.status === 401){
+          saveSession(null);
+          appointments = []; appointmentsLoaded = false;
+          showLoginView("Sua sessão expirou. Entre de novo para ver os agendamentos.");
+          return false;
+        }
+        if(!res.ok || !Array.isArray(res.data)){
+          if(empty){
+            empty.hidden = appointments.length > 0;
+            empty.textContent = "Não consegui carregar os agendamentos agora (" +
+              sbErrorText(res.data, res.status) + "). Confira a internet e abra o painel de novo.";
+          }
+          return false;
+        }
+        var todayKey = dateKey(addDays(todaySP(), 0));
+        appointments = res.data.map(mapAppointmentRow).filter(function(a){
+          return a && a.date >= todayKey;
+        });
+        sortAppointments();
+        appointmentsLoaded = true;
+        renderAppointments();
+        return true;
+      })
+      .catch(function(){
+        if(empty && !appointmentsLoaded){
+          empty.hidden = false;
+          empty.textContent = "Não consegui carregar os agendamentos agora. Confira a internet e abra o painel de novo.";
+        }
+        return false;
+      });
   }
   function apptMsg(text, ok){
     var m = $("pn-appt-msg");
@@ -1628,31 +1810,29 @@
     var list = $("pn-appt-list");
     if(!list) return;
     list.innerHTML = "";
-    $("pn-appt-empty").hidden = appointments.length > 0;
+    var empty = $("pn-appt-empty");
+    if(empty){
+      empty.hidden = appointments.length > 0;
+      if(appointmentsLoaded && appointments.length === 0){
+        empty.textContent = "Nenhum agendamento por aqui ainda. Quando um cliente confirmar pelo aplicativo, ou você adicionar um agendamento manual abaixo, ele aparece nesta lista.";
+      }
+    }
     var todayKey = dateKey(addDays(todaySP(), 0));
     appointments.forEach(function(a){
       var dt = keyToDate(a.date);
       var li = document.createElement("li"); li.className = "pn-closed-item appt-item";
       var grow = document.createElement("span"); grow.className = "grow";
       var who = document.createElement("span"); who.className = "who";
-      who.textContent = a.client || "Horário ocupado";
+      who.textContent = a.client || "Cliente";
       var what = document.createElement("span"); what.className = "what";
       what.textContent = a.service + " — " + fmtPrice(a.price) +
         (a.barber ? " · " + a.barber : "") +
-        (a.phone ? " · WhatsApp " + a.phone : "");
+        (a.phone ? " · Celular " + a.phone : "");
       var when = document.createElement("span"); when.className = "when";
       when.textContent = capFirst(fmtDateLong(dt)) + (a.date === todayKey ? " (hoje)" : "") +
         " · " + fmtClock(a.time) + " às " + fmtClock(a.end);
       grow.appendChild(who); grow.appendChild(what); grow.appendChild(when);
       var acts = document.createElement("span"); acts.className = "acts";
-      if(a.phoneDigits){
-        var wa = document.createElement("a");
-        wa.className = "appt-wa"; wa.target = "_blank"; wa.rel = "noopener";
-        wa.href = "https://wa.me/55" + a.phoneDigits;
-        wa.textContent = "WhatsApp";
-        wa.setAttribute("aria-label", "Chamar " + a.client + " no WhatsApp");
-        acts.appendChild(wa);
-      }
       var rm = document.createElement("button");
       rm.type = "button"; rm.className = "pn-remove"; rm.textContent = "Cancelar";
       rm.setAttribute("data-remove-appt", a.id);
@@ -1661,55 +1841,10 @@
       li.appendChild(grow); li.appendChild(acts);
       list.appendChild(li);
     });
+    updatePanelStats();
   }
-  loadAppointments();
 
-
-  /* ---------- dados online no GitHub (dados.json) ---------- */
-  var GH_API = "https://api.github.com/repos/nrcortsbarber/nrcortsbarber.github.io/contents/dados.json";
-  var GH_KEY_LS = "nr-corts-github-chave-v1";
-  var GH_META_LS = "nr-corts-github-sync-v1";
-  var ghSaveChain = Promise.resolve();
-
-  function ghKey(){
-    try{ return (localStorage.getItem(GH_KEY_LS) || "").trim(); }catch(e){ return ""; }
-  }
-  function ghMeta(){
-    try{
-      var m = JSON.parse(localStorage.getItem(GH_META_LS) || "null");
-      if(m && typeof m === "object") return {
-        closed: Array.isArray(m.closed) ? m.closed : [],
-        blocks: Array.isArray(m.blocks) ? m.blocks : [],
-        bookings: Array.isArray(m.bookings) ? m.bookings : []
-      };
-    }catch(e){}
-    return {closed:[], blocks:[], bookings:[]};
-  }
-  function saveGhMeta(meta){
-    try{ localStorage.setItem(GH_META_LS, JSON.stringify(meta)); }catch(e){}
-  }
-  function ghStatus(text, ok){
-    var el = $("pn-gh-status");
-    if(!el) return;
-    el.textContent = text;
-    el.style.color = ok === false ? "#ff7a9c" : ok === true ? "#3ddc74" : "#c7ccdd";
-    el.classList.add("show");
-  }
-  function renderGhSection(){
-    var has = !!ghKey();
-    var input = $("pn-gh-key");
-    if(input) input.placeholder = has ? "Chave já salva neste aparelho — cole outra para trocar" : "Cole a chave aqui";
-    var rm = $("pn-gh-remove-key");
-    if(rm) rm.hidden = !has;
-  }
-  function parseTimeVal(v){
-    if(isFinite(v) && v !== "" && v !== null) return Number(v);
-    if(typeof v === "string"){
-      var m = v.trim().match(/^(\d{1,2})[:h](\d{2})?/);
-      if(m) return (+m[1]) * 60 + (+(m[2] || 0));
-    }
-    return NaN;
-  }
+  /* ---------- configuração online: preços, dias fechados e bloqueios ---------- */
   function normalizeClosedDays(list){
     var out = {};
     if(!Array.isArray(list)) return out;
@@ -1741,125 +1876,72 @@
     });
     return out;
   }
-  function normalizeBookings(list){
-    var out = [];
-    if(!Array.isArray(list)) return out;
-    list.forEach(function(a){
-      if(!a) return;
-      var time = parseTimeVal(a.time !== undefined ? a.time : a.start);
-      var client = a.client || a.cliente || a.name || "";
-      var serviceId = String(a.serviceId || "");
-      var serviceName = a.service || a.servico || (svc(serviceId) ? svc(serviceId).name : "Atendimento");
-      if(!keyToDate(a.date) || !isFinite(time)) return;
-      var end = parseTimeVal(a.end);
-      if(!isFinite(end) || end <= time){
-        end = time + (config[serviceId] ? durOf(serviceId) : 30);
-      }
-      out.push({
-        id: String(a.id || (a.date + "-" + time + "-" + (client || serviceId))),
-        client: String(client).slice(0,80),
-        serviceId: serviceId,
-        service: String(serviceName).slice(0,90),
-        price: isFinite(a.price) ? Number(a.price) : (config[serviceId] ? priceOf(serviceId) : 0),
-        barber: String(a.barber || "").slice(0,60),
-        date: a.date, time: time, end: end,
-        phone: String(a.phone || "").slice(0,30),
-        phoneDigits: String(a.phoneDigits || a.phone || "").replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"").slice(0,11)
-      });
+  function sortBlocks(){
+    blocks.sort(function(a,b){
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : a.start - b.start;
     });
-    return out;
   }
-  function sortBlocks(){ blocks.sort(function(a,b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : a.start - b.start; }); }
-  function sortAppointments(){ appointments.sort(function(a,b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : a.time - b.time; }); }
-
-  /* Aplica o dados.json sobre os valores padrão/locais.
-     Itens locais ainda não publicados (ex.: agendamento do cliente
-     confirmado neste aparelho) são mantidos; itens já publicados e
-     removidos online somem daqui também. */
-  function applyRemoteData(data){
-    if(!data || typeof data !== "object") return false;
-    var prices = (data.prices && typeof data.prices === "object") ? data.prices : {};
-    var remoteClosed = normalizeClosedDays(data.closedDays);
-    var remoteBlocks = normalizeBlocks(data.blocks);
-    var remoteBookings = normalizeBookings(data.bookings);
-    var hasPrices = Object.keys(prices).length > 0;
-    var hasData = hasPrices || Object.keys(remoteClosed).length > 0 ||
-                  remoteBlocks.length > 0 || remoteBookings.length > 0;
-    if(!hasData) return false; /* arquivo vazio: mantém o que está neste aparelho */
-
+  /* Aplica a configuração da base. Se a base ainda não tiver configuração
+     gravada (ou a leitura falhar), mantém os valores deste aparelho. */
+  function applyConfigData(dados){
+    if(!dados || typeof dados !== "object" || Array.isArray(dados)) return false;
+    var hasPrices = dados.prices && typeof dados.prices === "object" && !Array.isArray(dados.prices);
+    var hasClosed = Array.isArray(dados.closedDays);
+    var hasBlocks = Array.isArray(dados.blocks);
+    if(!hasPrices && !hasClosed && !hasBlocks) return false;
+    var todayKey = dateKey(addDays(todaySP(), 0));
     if(hasPrices){
       SERVICES.forEach(function(s){
-        var v = prices[s.id];
+        var v = dados.prices[s.id];
         if(v === undefined || v === null) return;
         if(isFinite(v) && Number(v) >= 0){ config[s.id].price = Number(v); return; }
         if(typeof v === "object"){
-          var price = Number(v.price), dur = Number(v.dur !== undefined ? v.dur : (v.duration !== undefined ? v.duration : v.duracao));
+          var price = Number(v.price);
+          var dur = Number(v.dur !== undefined ? v.dur : (v.duration !== undefined ? v.duration : v.duracao));
           if(isFinite(price) && price >= 0) config[s.id].price = price;
           if(isFinite(dur) && dur >= 5 && dur <= 240) config[s.id].dur = dur;
         }
       });
       try{ localStorage.setItem(LS_KEY, JSON.stringify(config)); }catch(e){}
     }
-
-    var meta = ghMeta();
-    var todayKey = dateKey(addDays(todaySP(), 0));
-
-    var mergedClosed = {};
-    Object.keys(remoteClosed).forEach(function(k){ if(k >= todayKey) mergedClosed[k] = remoteClosed[k]; });
-    Object.keys(closures).forEach(function(k){
-      if(k >= todayKey && !mergedClosed[k] && meta.closed.indexOf(k) === -1) mergedClosed[k] = closures[k];
-    });
-    closures = mergedClosed;
-
-    var remoteBlockIds = remoteBlocks.map(function(b){ return b.id; });
-    blocks = remoteBlocks.filter(function(b){ return b.date >= todayKey; }).concat(
-      blocks.filter(function(b){
-        return b.date >= todayKey && remoteBlockIds.indexOf(b.id) === -1 && meta.blocks.indexOf(b.id) === -1;
-      })
-    );
-    sortBlocks();
-
-    var remoteBookingIds = remoteBookings.map(function(a){ return a.id; });
-    var localById = {};
-    appointments.forEach(function(a){ localById[a.id] = a; });
-    appointments = remoteBookings.filter(function(a){ return a.date >= todayKey; })
-      .map(function(a){ return localById[a.id] && localById[a.id].client ? localById[a.id] : a; })
-      .concat(
-      appointments.filter(function(a){
-        return a.date >= todayKey && remoteBookingIds.indexOf(a.id) === -1 && meta.bookings.indexOf(a.id) === -1;
-      })
-    );
-    sortAppointments();
-
-    saveGhMeta({
-      closed: Object.keys(remoteClosed),
-      blocks: remoteBlockIds,
-      bookings: remoteBookingIds
-    });
-
-    saveClosures(); saveBlocks(); saveAppointments();
+    if(hasClosed){
+      var remoteClosed = normalizeClosedDays(dados.closedDays);
+      closures = {};
+      Object.keys(remoteClosed).forEach(function(k){
+        if(k >= todayKey) closures[k] = remoteClosed[k];
+      });
+      saveClosures();
+    }
+    if(hasBlocks){
+      blocks = normalizeBlocks(dados.blocks).filter(function(b){ return b.date >= todayKey; });
+      sortBlocks();
+      saveBlocks();
+    }
     if(state.date && isManuallyClosed(state.date)){ state.date = null; state.time = null; }
     if(state.date && state.time !== null && state.service &&
        (isBlocked(state.date, state.time, durOf(state.service)) ||
         isBooked(state.date, state.time, durOf(state.service)))){
       state.time = null;
     }
-    applyPrices(); renderServices(); renderAppointments();
-    renderClosurePanel(); renderBlockPanel(); renderPanel(); renderManualForm();
-    updateSummary();
+    applyPrices(); renderServices(); renderClosurePanel(); renderBlockPanel();
+    renderPanel(); renderManualForm(); updateSummary(); updatePanelStats();
     if(state.step === 3) renderDays();
     if(state.step === 4) renderTimes();
     return true;
   }
   function loadRemoteData(){
-    if(!window.fetch) return;
-    fetch("dados.json?v=" + Date.now(), {cache:"no-store"})
-      .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
-      .then(function(data){ applyRemoteData(data); })
-      .catch(function(){ /* sem dados online: usa localStorage/padrão */ });
+    if(!window.fetch) return Promise.resolve(false);
+    var configReq = sbFetch("/rest/v1/configuracao?id=eq.1&select=dados", {auth:!!accessToken()})
+      .then(function(res){
+        if(res.ok && Array.isArray(res.data) && res.data[0]){
+          return applyConfigData(res.data[0].dados);
+        }
+        return false; /* sem leitura online: usa os valores deste aparelho */
+      })
+      .catch(function(){ return false; });
+    return Promise.all([configReq, loadOccupied()]);
   }
-
-  function buildPayload(){
+  function buildConfigPayload(){
     var prices = {};
     SERVICES.forEach(function(s){ prices[s.id] = {price: config[s.id].price, dur: config[s.id].dur}; });
     return {
@@ -1867,81 +1949,36 @@
       closedDays: Object.keys(closures).sort().map(function(k){
         return {date: k, reason: closures[k].reason || ""};
       }),
-      blocks: blocks,
-      /* só a ocupação vai para o arquivo público: sem nome e sem WhatsApp do cliente */
-      bookings: appointments.map(function(a){
-        return {
-          id: a.id, serviceId: a.serviceId, service: a.service, price: a.price,
-          barber: a.barber, date: a.date, time: a.time, end: a.end
-        };
-      })
+      blocks: blocks
     };
   }
-  function ghHeaders(key){
-    return {
-      "Authorization": "Bearer " + key,
-      "Accept": "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28"
-    };
-  }
-  /* Grava o dados.json inteiro no GitHub. onDone(ok, texto) é opcional. */
+  var configSaveChain = Promise.resolve();
+  /* Grava preços/dias fechados/bloqueios na base. onDone(ok, texto) é opcional. */
   function saveOnline(onDone){
-    var key = ghKey();
-    if(!key){
-      var falta = "Falta a chave de salvamento: cole a chave na seção “Salvar online no GitHub” para a alteração valer para todos. Por enquanto ela ficou salva só neste aparelho.";
-      ghStatus(falta, false);
+    if(!accessToken()){
+      var falta = "Sua sessão do painel expirou. Saia, entre de novo e repita a alteração para ela valer para todos.";
       if(onDone) onDone(false, falta);
       return Promise.resolve(false);
     }
-    ghStatus("Salvando online...", null);
     var run = function(){
-      var payload = buildPayload();
-      var json = JSON.stringify(payload, null, 2) + "\n";
-      var content = btoa(unescape(encodeURIComponent(json)));
-      return fetch(GH_API + "?ref=main", {headers: ghHeaders(key), cache:"no-store"})
-        .then(function(r){
-          if(r.status === 404) return null;
-          if(r.status === 401 || r.status === 403) throw new Error("chave");
-          if(!r.ok) throw new Error("http " + r.status);
-          return r.json();
-        })
-        .then(function(current){
-          var body = {
-            message: "Atualizar dados da NR Cort's Barber",
-            content: content,
-            branch: "main"
-          };
-          if(current && current.sha) body.sha = current.sha;
-          var headers = ghHeaders(key);
-          headers["Content-Type"] = "application/json";
-          return fetch(GH_API, {method:"PUT", headers: headers, body: JSON.stringify(body)});
-        })
-        .then(function(r){
-          if(r.status === 401 || r.status === 403) throw new Error("chave");
-          if(!r.ok) throw new Error("http " + r.status);
-          return r.json();
-        })
-        .then(function(){
-          saveGhMeta({
-            closed: Object.keys(closures),
-            blocks: blocks.map(function(b){ return b.id; }),
-            bookings: appointments.map(function(a){ return a.id; })
-          });
-          ghStatus("Salvo online para todos ✓", true);
-          if(onDone) onDone(true, "Salvo online para todos ✓");
-          return true;
-        })
-        .catch(function(err){
-          var texto = err && err.message === "chave"
-            ? "Chave inválida ou sem permissão para salvar. Confira a chave de salvamento e tente de novo. A alteração ficou salva só neste aparelho."
-            : "Não consegui salvar online agora (" + (err && err.message ? err.message : "sem conexão") + "). A alteração ficou salva neste aparelho; toque em “Salvar online agora” para tentar de novo.";
-          ghStatus(texto, false);
-          if(onDone) onDone(false, texto);
-          return false;
-        });
+      return sbFetch("/rest/v1/configuracao?id=eq.1", {
+        method: "PATCH", auth: true,
+        headers: {"Prefer": "return=minimal"},
+        body: {dados: buildConfigPayload()}
+      }).then(function(res){
+        if(!res.ok) throw new Error(sbErrorText(res.data, res.status));
+        if(onDone) onDone(true, "Salvo para todos ✓");
+        return true;
+      }).catch(function(err){
+        var texto = "Não consegui salvar agora (" +
+          (err && err.message ? err.message : "sem conexão") +
+          "). Confira a internet e tente de novo para a alteração valer para todos.";
+        if(onDone) onDone(false, texto);
+        return false;
+      });
     };
-    ghSaveChain = ghSaveChain.then(run, run);
-    return ghSaveChain;
+    configSaveChain = configSaveChain.then(run, run);
+    return configSaveChain;
   }
 
   /* ---------- aplica valores no catálogo da página ---------- */
@@ -2130,6 +2167,7 @@
         (function(day){
           btn.addEventListener("click", function(){
             if(!sameDay(state.date, day)){ state.date = day; state.time = null; }
+            bkAlert("bk-time-alert", "");
             renderDays(); updateSummary(); showStep(4);
           });
         })(dt);
@@ -2161,7 +2199,7 @@
     }else if(state.date && state.service){
       hint.textContent = fmtDateLong(state.date) + " · " + svc(state.service).name +
         " (" + fmtDur(durOf(state.service)) + "). Pausa para almoço das 13h às 14h." +
-        ((blocksForDate(state.date).length || appointments.some(function(a){ return a.date === dateKey(state.date); })) ? " Horários marcados como ocupados já estão reservados." : "");
+        ((blocksForDate(state.date).length || occupiedSlots.some(function(a){ return a.date === dateKey(state.date); })) ? " Horários marcados como ocupados já estão reservados." : "");
     }
     var slots = allSlotsFor(state.date);
     var free = slots.filter(function(x){ return !x.blocked; });
@@ -2187,6 +2225,7 @@
         b.setAttribute("aria-pressed", state.time===s ? "true" : "false");
         b.addEventListener("click", function(){
           state.time = s;
+          bkAlert("bk-time-alert", "");
           box.querySelectorAll(".bk-time").forEach(function(x){
             x.setAttribute("aria-pressed", x===b ? "true" : "false");
           });
@@ -2197,17 +2236,19 @@
     });
   }
 
-  /* ---------- passo 5: dados + resumo + WhatsApp ---------- */
-  function updateSummary(){
-    var dl = $("bk-summary"); if(!dl) return;
-    var rows = [
+  /* ---------- passo 5: dados, resumo e confirmação direta no painel ---------- */
+  function fillSummary(dl, includeClient){
+    if(!dl) return;
+    var rows = [];
+    if(includeClient) rows.push(["Cliente", $("bk-name").value.trim() || "—"]);
+    rows.push(
       ["Serviço", state.service ? svc(state.service).name : "—"],
       ["Barbeiro", state.barber || "—"],
       ["Dia", state.date ? fmtDateLong(state.date) : "—"],
       ["Horário", state.time!==null && state.service
         ? fmtClock(state.time) + " às " + fmtClock(state.time + durOf(state.service)) +
           " (" + fmtDur(durOf(state.service)) + ")" : "—"]
-    ];
+    );
     dl.innerHTML = "";
     rows.forEach(function(r){
       var div = document.createElement("div"); div.className = "line";
@@ -2220,6 +2261,13 @@
     var tdd = document.createElement("dd");
     tdd.textContent = state.service ? fmtPrice(priceOf(state.service)) : "—";
     total.appendChild(tdt); total.appendChild(tdd); dl.appendChild(total);
+  }
+  function updateSummary(){ fillSummary($("bk-summary"), false); }
+  function bkAlert(id, text){
+    var el = $(id);
+    if(!el) return;
+    el.textContent = text || "";
+    el.classList.toggle("show", !!text);
   }
   function validName(){
     var v = $("bk-name").value.trim();
@@ -2250,17 +2298,49 @@
   $("bk-name").addEventListener("input", function(){
     $("bk-name").classList.remove("invalid"); $("bk-name-err").classList.remove("show");
   });
-  $("bk-confirm").addEventListener("click", function(ev){
-    if(!state.service){ ev.preventDefault(); showStep(1); return; }
-    if(!state.barber){ ev.preventDefault(); showStep(2); return; }
-    if(!state.date){ ev.preventDefault(); showStep(3); return; }
-    if(isManuallyClosed(state.date)){
-      ev.preventDefault(); state.date = null; state.time = null; updateSummary(); showStep(3); return;
+  var bookingSending = false;
+  function setConfirmLoading(loading){
+    bookingSending = loading;
+    var btn = $("bk-confirm");
+    btn.disabled = loading;
+    $("bk-confirm-label").textContent = loading ? "Reservando seu horário..." : "Confirmar agendamento";
+  }
+  function rpcOutcome(res){
+    var data = res.data;
+    if(Array.isArray(data)) data = data[0];
+    var text = "";
+    if(data && typeof data === "object"){
+      text = String(data.erro || data.error || data.message || data.mensagem || data.details || "");
+      if(data.ok === true || data.sucesso === true) return {ok:true, text:text};
+      if(data.ok === false || data.sucesso === false) return {ok:false, text:text};
     }
-    if(state.time===null){ ev.preventDefault(); showStep(4); return; }
+    if(data === true) return {ok:true, text:""};
+    if(res.ok && (data === null || data === "")) return {ok:true, text:""};
+    if(!text && typeof data === "string") text = data;
+    return {ok:false, text:text || sbErrorText(res.data, res.status)};
+  }
+  function bookingOccupied(){
+    state.time = null;
+    updateSummary();
+    bkAlert("bk-time-alert",
+      "Esse horário acabou de ser ocupado por outro cliente. Escolha outro horário livre abaixo.");
+    showStep(4);
+    loadOccupied();
+  }
+  $("bk-confirm").addEventListener("click", function(){
+    if(bookingSending) return;
+    bkAlert("bk-confirm-alert", "");
+    if(!state.service){ showStep(1); return; }
+    if(!state.barber){ showStep(2); return; }
+    if(!state.date){ showStep(3); return; }
+    if(isManuallyClosed(state.date)){
+      state.date = null; state.time = null; updateSummary(); showStep(3); return;
+    }
+    if(state.time===null){ showStep(4); return; }
     if(isBlocked(state.date, state.time, durOf(state.service)) ||
-       isBooked(state.date, state.time, durOf(state.service), phoneDigits(), state.service)){
-      ev.preventDefault(); state.time = null; updateSummary(); showStep(4); return;
+       isBooked(state.date, state.time, durOf(state.service))){
+      bookingOccupied();
+      return;
     }
     var ok = true;
     if(!validName()){
@@ -2270,21 +2350,57 @@
       ok = false; $("bk-phone").classList.add("invalid"); $("bk-phone-err").classList.add("show");
     }
     if(!ok){
-      ev.preventDefault();
       ($("bk-name").classList.contains("invalid") ? $("bk-name") : $("bk-phone")).focus();
       return;
     }
     var s = svc(state.service);
-    var msg = "✅ Horário agendado\n" +
-      "Cliente: " + $("bk-name").value.trim() + "\n" +
-      "Dia: " + fmtDateLong(state.date) + "\n" +
-      "Horário: " + fmtClock(state.time) + " às " + fmtClock(state.time + durOf(s.id)) +
-        " (" + fmtDur(durOf(s.id)) + ")\n" +
-      "Serviço: " + s.name + " — " + fmtPrice(priceOf(s.id)) + "\n" +
-      "Barbeiro: " + state.barber + "\n" +
-      "WhatsApp do cliente: " + $("bk-phone").value.trim();
-    recordAppointment();
-    this.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+    var payload = {
+      p_cliente: $("bk-name").value.trim(),
+      p_whatsapp: $("bk-phone").value.trim(),
+      p_servico: s.name,
+      p_valor: priceOf(s.id),
+      p_barbeiro: state.barber,
+      p_dia: dateKey(state.date),
+      p_horario: timeToHHMM(state.time),
+      p_duracao: durOf(s.id)
+    };
+    setConfirmLoading(true);
+    sbFetch("/rest/v1/rpc/agendar", {method:"POST", body:payload})
+      .then(function(res){
+        var outcome = rpcOutcome(res);
+        if(outcome.ok){
+          occupiedSlots.push({
+            date: payload.p_dia, time: state.time, end: state.time + payload.p_duracao
+          });
+          fillSummary($("bk-success-summary"), true);
+          bkAlert("bk-time-alert", "");
+          setConfirmLoading(false);
+          showStep(6);
+          loadOccupied();
+          return;
+        }
+        setConfirmLoading(false);
+        if(res.status === 409 || /ocupad|indispon|conflit|reservad/i.test(outcome.text)){
+          bookingOccupied();
+          return;
+        }
+        bkAlert("bk-confirm-alert",
+          "Não consegui confirmar agora (" + outcome.text + "). Confira a internet e toque em Confirmar agendamento de novo.");
+      })
+      .catch(function(){
+        setConfirmLoading(false);
+        bkAlert("bk-confirm-alert",
+          "Não consegui confirmar agora. Confira a internet e toque em Confirmar agendamento de novo.");
+      });
+  });
+  $("bk-again").addEventListener("click", function(){
+    state.service = null; state.barber = null; state.date = null; state.time = null;
+    document.querySelectorAll("[data-barber]").forEach(function(x){
+      x.setAttribute("aria-pressed", "false");
+    });
+    bkAlert("bk-time-alert", "");
+    bkAlert("bk-confirm-alert", "");
+    renderServices(); updateSummary(); showStep(1);
   });
 
   /* ---------- navegação entre passos ---------- */
@@ -2305,10 +2421,12 @@
       b.classList.toggle("current", g===n);
       b.classList.toggle("done", g<n && stepValid(g));
     });
-    $("bk-back").hidden = n===1;
+    $("bk-back").hidden = n===1 || n===6;
     $("bk-spacer").hidden = n!==1;
+    var nav = document.querySelector(".bk-nav");
+    if(nav) nav.hidden = n===6;
     var next = $("bk-next");
-    next.hidden = n===5;
+    next.hidden = n===5 || n===6;
     next.disabled = !stepValid(n);
     if(n===3) renderDays();
     if(n===4) renderTimes();
@@ -2340,16 +2458,30 @@
 
   /* ---------- painel do Natã: tela dedicada + login ---------- */
   var SITE_TITLE = document.title;
-  function panelLoggedIn(){
-    try{ return localStorage.getItem(SESSION_KEY) === PANEL_EMAIL; }catch(e){ return false; }
+  function panelLoggedIn(){ return !!accessToken(); }
+  function showLoginView(message){
+    $("pn-edit-view").hidden = true;
+    $("pn-login-view").hidden = false;
+    $("pn-logout").hidden = true;
+    var err = $("pn-login-err");
+    if(message){ err.textContent = message; err.classList.add("show"); }
+    else err.classList.remove("show");
+  }
+  function showEditView(){
+    $("pn-login-view").hidden = true;
+    $("pn-edit-view").hidden = false;
+    $("pn-logout").hidden = false;
+    renderPanelAll();
+    loadRemoteData();
+    loadPanelAppointments();
   }
   function renderPanelAll(){
-    renderGhSection();
     renderAppointments();
     renderManualForm();
     renderClosurePanel();
     renderBlockPanel();
     renderPanel();
+    updatePanelStats();
   }
   function renderManualForm(){
     var sel = $("pn-manual-service");
@@ -2382,11 +2514,8 @@
     document.documentElement.classList.add("panel-mode");
     $("panel-page").hidden = false;
     document.title = "Painel do Natã — NR Cort's Barber";
-    var logged = panelLoggedIn();
-    $("pn-login-view").hidden = logged;
-    $("pn-edit-view").hidden = !logged;
-    $("pn-logout").hidden = !logged;
-    if(logged) renderPanelAll();
+    if(panelLoggedIn()) showEditView();
+    else showLoginView("");
     window.scrollTo(0, 0);
     try{
       if(!/[?&]painel=/.test(location.search)){
@@ -2412,87 +2541,99 @@
     ev.preventDefault();
     var email = $("pn-email").value.trim().toLowerCase();
     var pass = $("pn-password").value;
-    if(email === PANEL_EMAIL && pass === PANEL_PASS){
-      try{ localStorage.setItem(SESSION_KEY, PANEL_EMAIL); }catch(e){}
-      $("pn-password").value = "";
-      $("pn-login-err").classList.remove("show");
-      $("pn-login-view").hidden = true;
-      $("pn-edit-view").hidden = false;
-      $("pn-logout").hidden = false;
-      renderPanelAll();
-      window.scrollTo(0, 0);
-    }else{
-      $("pn-login-err").classList.add("show");
-      $("pn-password").select();
+    var err = $("pn-login-err");
+    if(!email || !pass){
+      err.textContent = "Digite o e-mail e a senha do painel.";
+      err.classList.add("show");
+      (email ? $("pn-password") : $("pn-email")).focus();
+      return;
     }
+    var btn = $("pn-login-btn");
+    btn.disabled = true;
+    btn.textContent = "Entrando...";
+    err.classList.remove("show");
+    fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: sbHeaders(""),
+      body: JSON.stringify({email: email, password: pass})
+    }).then(function(r){
+      return r.json().catch(function(){ return null; }).then(function(data){
+        btn.disabled = false;
+        btn.textContent = "Entrar";
+        if(r.ok && data && data.access_token){
+          saveSession({
+            access_token: data.access_token,
+            refresh_token: data.refresh_token || "",
+            expires_at: data.expires_at || null,
+            email: (data.user && data.user.email) || email
+          });
+          $("pn-password").value = "";
+          showEditView();
+          window.scrollTo(0, 0);
+          return;
+        }
+        err.textContent = (r.status === 400 || r.status === 401)
+          ? "E-mail ou senha incorretos. Confira e tente novamente."
+          : "Não consegui entrar agora (" + sbErrorText(data, r.status) + "). Tente de novo.";
+        err.classList.add("show");
+        $("pn-password").select();
+      });
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = "Entrar";
+      err.textContent = "Sem conexão para entrar agora. Confira a internet e tente de novo.";
+      err.classList.add("show");
+    });
   });
   $("pn-logout").addEventListener("click", function(){
-    try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+    var token = accessToken();
+    saveSession(null);
+    appointments = [];
+    appointmentsLoaded = false;
+    if(token && window.fetch){
+      fetch(SUPABASE_URL + "/auth/v1/logout", {
+        method: "POST", headers: sbHeaders(token), body: "{}"
+      }).catch(function(){});
+    }
     $("pn-password").value = "";
-    $("pn-edit-view").hidden = true;
-    $("pn-login-view").hidden = false;
-    $("pn-logout").hidden = true;
+    showLoginView("");
     window.scrollTo(0, 0);
   });
   $("pn-appt-list").addEventListener("click", function(ev){
     var btn = ev.target.closest ? ev.target.closest("[data-remove-appt]") : null;
-    if(!btn) return;
-    var id = btn.getAttribute("data-remove-appt"), found = null;
-    appointments = appointments.filter(function(a){
-      if(a.id === id){ found = a; return false; }
-      return true;
-    });
+    if(!btn || btn.disabled) return;
+    var id = btn.getAttribute("data-remove-appt");
+    var found = null;
+    appointments.forEach(function(a){ if(String(a.id) === String(id)) found = a; });
     if(!found) return;
-    saveAppointments();
-    renderAppointments();
-    if(state.step === 3) renderDays();
-    if(state.step === 4) renderTimes();
-    var dt = keyToDate(found.date);
-    apptMsg("Agendamento de " + (found.client || "horário ocupado") + " cancelado" +
-      (dt ? " (" + fmtDateLong(dt) + ", " + fmtClock(found.time) + ")" : "") +
-      ". O horário voltou a ficar livre. Salvando online...", true);
-    saveOnline(function(ok, texto){
-      apptMsg(ok
-        ? "Agendamento de " + (found.client || "horário ocupado") + " cancelado e salvo online para todos ✓ O horário voltou a ficar livre."
-        : texto, ok);
+    btn.disabled = true;
+    btn.textContent = "Cancelando...";
+    apptMsg("Salvando...", true);
+    sbFetch("/rest/v1/agendamentos?id=eq." + encodeURIComponent(id), {
+      method: "PATCH", auth: true,
+      headers: {"Prefer": "return=minimal"},
+      body: {cancelado: true}
+    }).then(function(res){
+      if(!res.ok) throw new Error(sbErrorText(res.data, res.status));
+      appointments = appointments.filter(function(a){ return String(a.id) !== String(id); });
+      renderAppointments();
+      loadOccupied();
+      var dt = keyToDate(found.date);
+      apptMsg("Agendamento de " + (found.client || "cliente") + " cancelado" +
+        (dt ? " (" + fmtDateLong(dt) + ", " + fmtClock(found.time) + ")" : "") +
+        ". Salvo para todos ✓ O horário voltou a ficar livre.", true);
+    }).catch(function(err){
+      btn.disabled = false;
+      btn.textContent = "Cancelar";
+      apptMsg("Não consegui cancelar agora (" +
+        (err && err.message ? err.message : "sem conexão") + "). Tente de novo.", false);
     });
   });
-  window.addEventListener("storage", function(ev){
-    if(ev.key !== APPT_KEY) return;
-    loadAppointments();
-    renderAppointments();
-    if(state.step === 3) renderDays();
-    if(state.step === 4) renderTimes();
-  });
 
-
-  /* ---------- painel: chave do GitHub + agendamento manual ---------- */
-  $("pn-gh-save-key").addEventListener("click", function(){
-    var value = $("pn-gh-key").value.trim();
-    if(!value){
-      if(ghKey()){
-        ghStatus("A chave já está salva neste aparelho. Salvando os dados atuais online...", null);
-        saveOnline();
-      }else{
-        ghStatus("Cole a chave de salvamento no campo acima e toque em “Salvar chave”.", false);
-        $("pn-gh-key").focus();
-      }
-      return;
-    }
-    try{ localStorage.setItem(GH_KEY_LS, value); }catch(e){}
-    $("pn-gh-key").value = "";
-    renderGhSection();
-    ghStatus("Chave salva neste aparelho ✓ Publicando os dados atuais online...", null);
-    saveOnline();
-  });
-  $("pn-gh-save-now").addEventListener("click", function(){ saveOnline(); });
-  $("pn-gh-remove-key").addEventListener("click", function(){
-    try{ localStorage.removeItem(GH_KEY_LS); }catch(e){}
-    $("pn-gh-key").value = "";
-    renderGhSection();
-    ghStatus("Chave apagada deste aparelho. Sem a chave, as alterações ficam só neste aparelho.", false);
-  });
+  /* ---------- painel: agendamento manual ---------- */
   $("pn-manual-add").addEventListener("click", function(){
+    var addBtn = $("pn-manual-add");
+    if(addBtn.disabled) return;
     var client = $("pn-manual-client").value.trim();
     var serviceId = $("pn-manual-service").value;
     var s = svc(serviceId);
@@ -2542,28 +2683,39 @@
       return;
     }
     var phone = $("pn-manual-phone").value.trim();
-    var digits = phone.replace(/\D/g, "");
-    if((digits.length === 12 || digits.length === 13) && digits.indexOf("55") === 0) digits = digits.slice(2);
-    appointments.push({
-      id: "manual-" + key + "-" + time + "-" + Date.now(),
-      client: client, serviceId: s.id, service: s.name, price: priceOf(s.id),
-      barber: "Natã Rodrigues", date: key, time: time, end: end,
-      phone: phone, phoneDigits: digits.slice(0,11)
-    });
-    sortAppointments();
-    saveAppointments();
-    renderAppointments();
-    if(state.step === 3) renderDays();
-    if(state.step === 4) renderTimes();
-    $("pn-manual-client").value = "";
-    $("pn-manual-phone").value = "";
-    apptMsg("Agendamento de " + client + " adicionado: " + fmtDateLong(dt) + ", " +
-      fmtClock(time) + " às " + fmtClock(end) + " (" + s.name + "). Salvando online...", true);
-    saveOnline(function(ok, texto){
-      apptMsg(ok
-        ? "Agendamento de " + client + " salvo online para todos ✓ O horário " + fmtClock(time) +
-          " de " + fmtDateLong(dt) + " já aparece ocupado no aplicativo."
-        : texto, ok);
+    addBtn.disabled = true;
+    addBtn.textContent = "Salvando...";
+    apptMsg("Salvando...", true);
+    sbFetch("/rest/v1/agendamentos", {
+      method: "POST", auth: true,
+      headers: {"Prefer": "return=representation"},
+      body: {
+        cliente: client,
+        whatsapp: phone,
+        servico: s.name,
+        valor: priceOf(s.id),
+        barbeiro: "Natã Rodrigues",
+        dia: key,
+        horario: timeToHHMM(time),
+        duracao: dur,
+        cancelado: false
+      }
+    }).then(function(res){
+      addBtn.disabled = false;
+      addBtn.textContent = "Adicionar agendamento";
+      if(!res.ok) throw new Error(sbErrorText(res.data, res.status));
+      $("pn-manual-client").value = "";
+      $("pn-manual-phone").value = "";
+      apptMsg("Agendamento de " + client + " adicionado: " + fmtDateLong(dt) + ", " +
+        fmtClock(time) + " às " + fmtClock(end) + " (" + s.name + "). Salvo para todos ✓ " +
+        "O horário já aparece ocupado no aplicativo.", true);
+      loadPanelAppointments();
+      loadOccupied();
+    }).catch(function(err){
+      addBtn.disabled = false;
+      addBtn.textContent = "Adicionar agendamento";
+      apptMsg("Não consegui adicionar agora (" +
+        (err && err.message ? err.message : "sem conexão") + "). Tente de novo.", false);
     });
   });
 
@@ -2661,6 +2813,7 @@
   }
   function refreshAfterClosureChange(){
     saveClosures();
+    updatePanelStats();
     var cleared = false;
     if(state.date && isManuallyClosed(state.date)){
       state.date = null; state.time = null; cleared = true;
@@ -2679,13 +2832,13 @@
       delete closures[key];
       $("pn-today-reason").value = "";
       refreshAfterClosureChange();
-      closeMsg("Barbearia reaberta para hoje. O aviso saiu do topo e os horários de hoje voltaram. Salvando online...", true);
-      saveOnline(function(ok, texto){ closeMsg(ok ? "Barbearia reaberta para hoje e salvo online para todos ✓" : texto, ok); });
+      closeMsg("Barbearia reaberta para hoje. O aviso saiu do topo e os horários de hoje voltaram. Salvando...", true);
+      saveOnline(function(ok, texto){ closeMsg(ok ? "Barbearia reaberta para hoje — Salvo para todos ✓" : texto, ok); });
     }else{
       closures[key] = {reason: $("pn-today-reason").value.trim().slice(0,80)};
       refreshAfterClosureChange();
-      closeMsg("Hoje marcado como fechado. O aviso já aparece no topo do app e hoje não aceita agendamento. Salvando online...", true);
-      saveOnline(function(ok, texto){ closeMsg(ok ? "Hoje marcado como fechado e salvo online para todos ✓" : texto, ok); });
+      closeMsg("Hoje marcado como fechado. O aviso já aparece no topo do app e hoje não aceita agendamento. Salvando...", true);
+      saveOnline(function(ok, texto){ closeMsg(ok ? "Hoje marcado como fechado — Salvo para todos ✓" : texto, ok); });
     }
   });
   $("pn-save-reason").addEventListener("click", function(){
@@ -2693,8 +2846,8 @@
     if(!closures[key]) return;
     closures[key] = {reason: $("pn-today-reason").value.trim().slice(0,80)};
     refreshAfterClosureChange();
-    closeMsg("Recado de hoje salvo. Salvando online...", true);
-    saveOnline(function(ok, texto){ closeMsg(ok ? "Recado de hoje salvo online para todos ✓" : texto, ok); });
+    closeMsg("Recado de hoje salvo. Salvando...", true);
+    saveOnline(function(ok, texto){ closeMsg(ok ? "Recado de hoje — Salvo para todos ✓" : texto, ok); });
   });
   $("pn-close-date").addEventListener("change", function(){ syncRangeEnd("pn-close-date", "pn-close-date-end"); });
   $("pn-add-closed").addEventListener("click", function(){
@@ -2751,8 +2904,8 @@
     if(skippedAlready) extras.push(skippedAlready + (skippedAlready === 1 ? " dia já estava fechado" : " dias já estavam fechados"));
     var resumo = periodo + (extras.length ? " (" + extras.join("; ") + ")" : "") +
       ". Esses dias não aceitam agendamento.";
-    closeMsg(resumo + " Salvando online...", true);
-    saveOnline(function(ok, texto){ closeMsg(ok ? resumo + " Salvo online para todos ✓" : texto, ok); });
+    closeMsg(resumo + " Salvando...", true);
+    saveOnline(function(ok, texto){ closeMsg(ok ? resumo + " Salvo para todos ✓" : texto, ok); });
   });
   $("pn-closed-list").addEventListener("click", function(ev){
     var btn = ev.target.closest ? ev.target.closest("[data-remove-closed]") : null;
@@ -2763,8 +2916,8 @@
     delete closures[key];
     if(key === dateKey(addDays(todaySP(), 0))) $("pn-today-reason").value = "";
     refreshAfterClosureChange();
-    closeMsg((dt ? capFirst(fmtDateLong(dt)) : "Dia") + " reaberto. Salvando online...", true);
-    saveOnline(function(ok, texto){ closeMsg(ok ? (dt ? capFirst(fmtDateLong(dt)) : "Dia") + " reaberto e salvo online para todos ✓" : texto, ok); });
+    closeMsg((dt ? capFirst(fmtDateLong(dt)) : "Dia") + " reaberto. Salvando...", true);
+    saveOnline(function(ok, texto){ closeMsg(ok ? (dt ? capFirst(fmtDateLong(dt)) : "Dia") + " reaberto — Salvo para todos ✓" : texto, ok); });
   });
   window.addEventListener("storage", function(ev){
     if(ev.key !== CLOSURE_KEY) return;
@@ -2933,9 +3086,9 @@
     if(skippedDup) extras.push(skippedDup + (skippedDup === 1 ? " dia já tinha esse bloqueio" : " dias já tinham esse bloqueio"));
     var resumo = periodo + (extras.length ? " (" + extras.join("; ") + ")" : "") +
       ". No agendamento esses horários aparecem como ocupados.";
-    blockMsg(resumo + " Salvando online...", true);
+    blockMsg(resumo + " Salvando...", true);
     saveOnline(function(ok, texto){
-      blockMsg(ok ? resumo + " Salvo online para todos ✓" : texto, ok);
+      blockMsg(ok ? resumo + " Salvo para todos ✓" : texto, ok);
     });
   });
   $("pn-block-groups").addEventListener("click", function(ev){
@@ -2949,10 +3102,10 @@
     var first = removed[0];
     blockMsg("Desbloqueados " + removed.length + " dias do período, das " +
       fmtClock(first.start) + " às " + fmtClock(first.end) +
-      ". Os horários voltaram a ficar livres para agendar. Salvando online...", true);
+      ". Os horários voltaram a ficar livres para agendar. Salvando...", true);
     saveOnline(function(ok, texto){
       blockMsg(ok
-        ? "Desbloqueio do período salvo online para todos ✓ Os horários voltaram a ficar livres no aplicativo."
+        ? "Desbloqueio do período — Salvo para todos ✓ Os horários voltaram a ficar livres no aplicativo."
         : texto, ok);
     });
   });
@@ -2970,10 +3123,10 @@
     var dt = keyToDate(found.date);
     blockMsg("Desbloqueado: " + (dt ? fmtDateLong(dt) : found.date) +
       ", das " + fmtClock(found.start) + " às " + fmtClock(found.end) +
-      ". O horário voltou a ficar livre para agendar. Salvando online...", true);
+      ". O horário voltou a ficar livre para agendar. Salvando...", true);
     saveOnline(function(ok, texto){
       blockMsg(ok
-        ? "Desbloqueio salvo online para todos ✓ O horário voltou a ficar livre no aplicativo."
+        ? "Desbloqueio — Salvo para todos ✓ O horário voltou a ficar livre no aplicativo."
         : texto, ok);
     });
   });
@@ -3046,9 +3199,9 @@
     try{ localStorage.setItem(LS_KEY, JSON.stringify(config)); }catch(e){}
     refreshAfterConfigChange();
     renderManualForm();
-    panelMsg("Valores salvos. O catálogo e o agendamento já usam os novos valores. Salvando online...", true);
+    panelMsg("Valores salvos. O catálogo e o agendamento já usam os novos valores. Salvando...", true);
     saveOnline(function(ok, texto){
-      panelMsg(ok ? "Valores salvos online para todos ✓ O catálogo e o agendamento já usam os novos valores." : texto, ok);
+      panelMsg(ok ? "Valores salvos — Salvo para todos ✓ O catálogo e o agendamento já usam os novos valores." : texto, ok);
     });
   });
   $("pn-restore").addEventListener("click", function(){
@@ -3058,15 +3211,14 @@
     renderPanel();
     refreshAfterConfigChange();
     renderManualForm();
-    panelMsg("Valores originais restaurados. Salvando online...", true);
+    panelMsg("Valores originais restaurados. Salvando...", true);
     saveOnline(function(ok, texto){
-      panelMsg(ok ? "Valores originais restaurados e salvos online para todos ✓" : texto, ok);
+      panelMsg(ok ? "Valores originais restaurados — Salvo para todos ✓" : texto, ok);
     });
   });
 
   /* ---------- início ---------- */
   applyPrices();
-  renderGhSection();
   renderManualForm();
   loadRemoteData();
   renderAppointments();
